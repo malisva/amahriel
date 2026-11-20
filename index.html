@@ -553,8 +553,22 @@ section > .wrap > p,section > .wrap > .hint,footer,footer p,footer a,.hero p{
 section > .wrap > h2,.hero h1{text-shadow:none!important}
 .hero h1{color:var(--text)!important}
 .hero h1 em{background:linear-gradient(90deg,#8d97ad,#c9cfdb)!important;
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.together,.sections a{background:rgba(255,255,255,.7)!important}</style>
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent;color:transparent;filter:none!important}
+.together,.sections a{background:rgba(255,255,255,.7)!important}
+
+/* ИСПРАВЛЕНИЯ */
+.recruit{background:rgba(255,255,255,.85)!important}
+.stage,.stage.five{background:radial-gradient(ellipse at 50% 120%,rgba(141,151,173,.4),transparent 60%),#eef1f6!important}
+.streak:not(.four):not(.gold){background:linear-gradient(90deg,transparent,#8d97ad)!important;filter:drop-shadow(0 0 10px #8d97ad)!important}
+.adm-head{background:rgba(255,255,255,.96)!important}
+.adm-in{background:#fff!important}
+.adm-sticky,.adm-toast{background:#fff!important}
+.adm-toast.bad{background:#ffe9ee!important}
+.status,.result .free{color:#2f8f63!important}
+.recruit.full .status,.result .busy{color:#d6455f!important}
+.fill{background:linear-gradient(90deg,#8d97ad,#c9cfdb)!important}
+</style>
 </head>
 <body>
 
