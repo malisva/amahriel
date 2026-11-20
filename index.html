@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>𐙚₊˚⊹ 𝑺𝑰𝑳𝑲 𝑬𝑪𝑳𝑨𝑻 ⊹˚₊𐙚 — флуд по Genshin Impact и HSR</title>
+<title>𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝ — флуд по Genshin Impact и HSR</title>
 <meta name="description" content="Telegram-беседа по Genshin Impact, Honkai: Star Rail и Zanless Zone Zero: флуд и общение обо всём.">
-<meta property="og:title" content="𐙚₊˚⊹ 𝑺𝑰𝑳𝑲 𝑬𝑪𝑳𝑨𝑻 ⊹˚₊𐙚">
+<meta property="og:title" content="𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝">
 <meta property="og:description" content="Флуд по Genshin Impact, Honkai: Star Rail и Zanless Zone Zero, общение обо всём.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#14101a">
@@ -542,13 +542,25 @@ textarea.adm-in{resize:vertical;line-height:1.45}
   .adm-row{gap:6px}
   .adm-photo-prev{width:84px;height:84px}
 }
-</style>
+/* БЕЛО-СЕРЕБРИСТАЯ ТЕМА */
+:root{--bg:#f4f6fa;--card:#fff;--text:#1f2430;--muted:#6b7385;
+  --accent:#8d97ad;--line:#d9dde6;--sun:#aab2c3}
+body::before{background:linear-gradient(160deg,#fff 0%,#eef1f6 45%,#d5dae5 100%)!important}
+.hero::before{background:none!important}
+header{background:rgba(255,255,255,.85)!important}
+section > .wrap > p,section > .wrap > .hint,footer,footer p,footer a,.hero p{
+  color:var(--muted)!important;text-shadow:none!important}
+section > .wrap > h2,.hero h1{text-shadow:none!important}
+.hero h1{color:var(--text)!important}
+.hero h1 em{background:linear-gradient(90deg,#8d97ad,#c9cfdb)!important;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.together,.sections a{background:rgba(255,255,255,.7)!important}</style>
 </head>
 <body>
 
 <!-- ШАГ 12. HTML: шапка -->
 <header><div class="wrap"><nav>
-  <a class="logo" href="#top">𐙚₊˚⊹ 𝑺𝑰𝑳𝑲 𝑬𝑪𝑳𝑨𝑻 ⊹˚₊𐙚</a>
+  <a class="logo" href="#top">𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝</a>
   <ul class="tabs">
     <li><a href="#top">Главная</a></li>
     <li><a href="#fandoms">Роли</a></li>
@@ -560,7 +572,7 @@ textarea.adm-in{resize:vertical;line-height:1.45}
     <li><a href="#faq">Вопросы</a></li>
     <li><a href="#join">Как войти</a></li>
   </ul>
-  <a class="btn" style="margin:0;padding:8px 16px" href="https://t.me/infoSIEC" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn" style="margin:0;padding:8px 16px" href="https://t.me/iinfoAMR" target="_blank" rel="noopener">Telegram</a>
 </nav></div></header>
 
 <main>
@@ -718,7 +730,7 @@ textarea.adm-in{resize:vertical;line-height:1.45}
     <li><b>Найди роль</b>Выбери персонажа, которого нет в списке занятых.</li>
     <li><b>Отправь заявку</b>Напиши боту, админ ответит по порядку очереди.</li>
   </ol>
-  <a class="btn" href="https://t.me/anketsSIEC_bot" target="_blank" rel="noopener">Подать заявку</a>
+  <a class="btn" href="https://t.me/anketsAMRbot" target="_blank" rel="noopener">Подать заявку</a>
 </div></section>
 </main>
 
@@ -732,7 +744,7 @@ textarea.adm-in{resize:vertical;line-height:1.45}
     <button class="btn" type="button" id="eggClose">Закрыть</button>
   </div>
 </div>
-<footer><div class="wrap"><span id="admTap">©</span> 2026 𐙚₊˚⊹ 𝑺𝑰𝑳𝑲 𝑬𝑪𝑳𝑨𝑻 ⊹˚₊𐙚 · <a href="https://t.me/infoSIEC" target="_blank" rel="noopener">Telegram</a></div></footer>
+<footer><div class="wrap"><span id="admTap">©</span> 2026 𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝ · <a href="https://t.me/iinfoAMR" target="_blank" rel="noopener">Telegram</a></div></footer>
 
 
 <script>
@@ -789,7 +801,7 @@ function renderWanted() {
         <h3>${w.name}</h3>
         <div class="waiter">${w.by.length > 1 ? "Ждут:" : "Ждёт:"} ${w.by.map(b => `<span>${mini(b)}${b}</span>`).join("")}</div>
         ${w.why ? `<div class="why">${w.why}</div>` : ""}
-        <a class="want-btn" href="https://t.me/anketsSIEC_bot" target="_blank" rel="noopener">Хочу эту роль</a>
+        <a class="want-btn" href="https://t.me/anketsAMRbot" target="_blank" rel="noopener">Хочу эту роль</a>
       </div>
     </div>`).join("");
 }
@@ -1086,7 +1098,7 @@ const quizQuestions = pick("quizQuestions", [
       <button class="btn ghost" type="button" id="qAgain">Пройти заново</button></div></div></div>`;
     document.getElementById("qAgain").onclick = () => { step = 0; score = {}; renderQuestion(); };
     document.getElementById("qShare").onclick = async e => {
-      const text = `Я — ${who} в 𐙚₊˚⊹ 𝑺𝑰𝑳𝑲 𝑬𝑪𝑳𝑨𝑻 ⊹˚₊𐙚! А ты кто из беседы?`;
+      const text = `Я — ${who} в 𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝! А ты кто из беседы?`;
       try { await navigator.clipboard.writeText(text); e.target.textContent = "Скопировано ✓"; }
       catch { e.target.textContent = "Не вышло, скопируй вручную"; prompt("Твой результат:", text); }
     };
