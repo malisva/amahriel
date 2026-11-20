@@ -542,32 +542,75 @@ textarea.adm-in{resize:vertical;line-height:1.45}
   .adm-row{gap:6px}
   .adm-photo-prev{width:84px;height:84px}
 }
-/* БЕЛО-СЕРЕБРИСТАЯ ТЕМА */
+/* ===== АНГЕЛЬСКАЯ БЕЛО-СЕРЕБРИСТАЯ ТЕМА ===== */
 :root{--bg:#f4f6fa;--card:#fff;--text:#1f2430;--muted:#6b7385;
-  --accent:#8d97ad;--line:#d9dde6;--sun:#aab2c3}
-body::before{background:linear-gradient(160deg,#fff 0%,#eef1f6 45%,#d5dae5 100%)!important}
+  --accent:#8d97ad;--line:#d9dde6;--sun:#2b2f3a}
+body::before{background:
+  radial-gradient(60% 38% at 12% 6%,rgba(255,255,255,.95),transparent 70%),
+  radial-gradient(50% 32% at 92% 28%,rgba(255,255,255,.85),transparent 70%),
+  radial-gradient(70% 36% at 18% 72%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(55% 30% at 85% 92%,rgba(255,255,255,.8),transparent 70%),
+  linear-gradient(180deg,#f8f9fd 0%,#e9edf5 55%,#d8deea 100%)!important}
 .hero::before{background:none!important}
 header{background:rgba(255,255,255,.85)!important}
+.hero,.hero.t-evening,.hero.t-night{--g1:rgba(255,255,255,.98);--g2:rgba(240,243,250,.85);--g3:rgba(205,212,226,.5);
+  --g4:rgba(170,178,196,.2);--wash:rgba(255,255,255,.55);--wash2:rgba(200,207,222,.14);
+  --ray:rgba(141,151,173,.2);--orb:#fff;--orb-glow:rgba(141,151,173,1)}
+.hero.t-night .sunrays{display:block}
+.stars i{background:#aab2c3!important;box-shadow:0 0 6px 1px rgba(141,151,173,.7)!important}
+.stars i.gold{background:#fff!important;box-shadow:0 0 8px 2px rgba(141,151,173,.85)!important}
 section > .wrap > p,section > .wrap > .hint,footer,footer p,footer a,.hero p{
   color:var(--muted)!important;text-shadow:none!important}
 section > .wrap > h2,.hero h1{text-shadow:none!important}
 .hero h1{color:var(--text)!important}
-.hero h1 em{background:linear-gradient(90deg,#8d97ad,#c9cfdb)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent;color:transparent;filter:none!important}
-.together,.sections a{background:rgba(255,255,255,.7)!important}
-
-/* ИСПРАВЛЕНИЯ */
-.recruit{background:rgba(255,255,255,.85)!important}
+.hero h1 em{background-image:linear-gradient(90deg,#14161c 0%,#6b7385 50%,#a3abbd 100%)!important;
+  background-color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;filter:none!important;text-shadow:none!important}
+.hero h1::before{content:"";display:block;width:84px;height:18px;margin:0 0 16px;border-radius:50%;
+  border:3px solid rgba(190,197,214,.95);box-shadow:0 0 14px 2px rgba(255,255,255,.95),0 0 26px rgba(141,151,173,.55)}
+section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;color:#8d97ad!important}
+.btn:not(.ghost){background:linear-gradient(135deg,#fff 0%,#d5dae5 100%)!important;border:1px solid #bcc3d2;
+  box-shadow:0 4px 14px rgba(141,151,173,.35)}
+.together,.sections a{background:rgba(255,255,255,.75)!important}
+.together{border-color:#d4d9e4!important}
+.together b{background-image:linear-gradient(90deg,#14161c,#8d97ad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+.sections a{border-color:#c4cad8!important}
+.sections a:hover{background:#e3e7f0!important}
+.tabs a.active{background:rgba(141,151,173,.15)!important}
+.faq-item[open]{border-color:#b9c0d0!important}
+.waiter span,.admin .rank,.bday .left{background:rgba(141,151,173,.16)!important}
+.q-opts button:hover{background:rgba(141,151,173,.1)!important}
+.to-top{box-shadow:0 6px 20px rgba(141,151,173,.45)!important}
+.card-w .pic{box-shadow:0 0 30px rgba(141,151,173,.5)!important}
+.card-w.five .pic{box-shadow:0 0 40px rgba(43,47,58,.35)!important}
+.q-result img,.q-result .ph{box-shadow:0 0 30px rgba(141,151,173,.45)!important}
+.bday.today{box-shadow:0 0 24px rgba(141,151,173,.35)!important}
+.bday.today .left{background:rgba(43,47,58,.08)!important}
+.adm-warn.soft{background:rgba(141,151,173,.1)!important;border-color:rgba(141,151,173,.35)!important}
+.adm-head{background:rgba(255,255,255,.96)!important}
+.adm-in,.adm-sticky,.adm-toast{background:#fff!important}
+.adm-toast.bad{background:#ffe9ee!important}
+.result .free{color:#2f8f63!important}
+.result .busy{color:#d6455f!important}
 .stage,.stage.five{background:radial-gradient(ellipse at 50% 120%,rgba(141,151,173,.4),transparent 60%),#eef1f6!important}
 .streak:not(.four):not(.gold){background:linear-gradient(90deg,transparent,#8d97ad)!important;filter:drop-shadow(0 0 10px #8d97ad)!important}
-.adm-head{background:rgba(255,255,255,.96)!important}
-.adm-in{background:#fff!important}
-.adm-sticky,.adm-toast{background:#fff!important}
-.adm-toast.bad{background:#ffe9ee!important}
-.status,.result .free{color:#2f8f63!important}
-.recruit.full .status,.result .busy{color:#d6455f!important}
-.fill{background:linear-gradient(90deg,#8d97ad,#c9cfdb)!important}
+@keyframes angelGlow{50%{box-shadow:0 0 30px rgba(255,255,255,.7),0 8px 28px rgba(31,36,48,.25)}}
+.recruit{background:linear-gradient(135deg,#0d0f14 0%,#3d4350 55%,#6b7385 100%)!important;
+  border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 8px 28px rgba(31,36,48,.25);
+  animation:angelGlow 3.2s ease-in-out infinite!important}
+.recruit .status,.recruit.full .status,.recruit-num,.recruit-num b,.recruit-meta span,.cleanup,.cleanup small,.timer{color:#fff!important}
+.recruit .status i,.recruit .status i::after{background:#7ee0a8!important}
+.recruit.full .status i,.recruit.full .status i::after{background:#ff8fa3!important}
+.recruit-meta span{border-color:rgba(255,255,255,.45)!important}
+.cleanup{border-top-color:rgba(255,255,255,.35)!important}
+.recruit .bar{background:rgba(255,255,255,.22)!important}
+.recruit .fill{background:linear-gradient(90deg,#fff,#c9cfdb)!important}
+.egg{background:rgba(235,239,247,.78)!important}
+.egg-box{border-color:#c4cad8!important;box-shadow:0 0 60px rgba(141,151,173,.5)!important}
+@keyframes angelFloat{50%{transform:translateY(-8px)}}
+.egg-sun{text-shadow:0 0 24px #fff,0 0 40px rgba(141,151,173,.9)!important;animation:angelFloat 3.4s ease-in-out infinite!important}
+.confetti i.star{color:#8d97ad!important;text-shadow:0 0 8px rgba(141,151,173,.9)!important}
 </style>
 </head>
 <body>
@@ -591,7 +634,7 @@ section > .wrap > h2,.hero h1{text-shadow:none!important}
 
 <main>
 <!-- Hero -->
-<section class="hero" id="top"><div class="stars" aria-hidden="true"></div><div class="sunrays" aria-hidden="true"></div><button class="sun" id="sun" type="button" aria-label="Солнышко">☀</button><div class="wrap">
+<section class="hero" id="top"><div class="stars" aria-hidden="true"></div><div class="sunrays" aria-hidden="true"></div><button class="sun" id="sun" type="button" aria-label="Ангел">🪽</button><div class="wrap">
   <p>Флуд по Genshin Impact и Honkai: Star Rail · 14+</p>
   <h1>Болтаем, пока <em>крутятся баннеры</em></h1>
   <p style="margin-top:16px">Болтаем обо всём подряд: крутки, новые патчи, любимые персонажи и просто как прошёл день.</p>
@@ -752,7 +795,7 @@ section > .wrap > h2,.hero h1{text-shadow:none!important}
 <!-- Пасхалка: 5 нажатий на солнышко на главном экране -->
 <div class="egg" id="egg" hidden>
   <div class="egg-box" role="dialog" aria-modal="true" aria-labelledby="eggTitle">
-    <div class="egg-sun">☀</div>
+    <div class="egg-sun">🪽</div>
     <h3 id="eggTitle">Умничка, ты нашёл секретку!</h3>
     <p>Напиши владельцу «бам» и получишь кое-что интересное…</p>
     <button class="btn" type="button" id="eggClose">Закрыть</button>
@@ -1165,7 +1208,7 @@ const birthdays = pick("birthdays", [
   // конфетти, когда страница открыта в чей-то день рождения
   if (list.length && list[0].left === 0) {
     const box = document.createElement("div"); box.className = "confetti";
-    const colors = ["#b98cff", "#ffcf7a", "#8fe3b0", "#ff8fa3", "#fff"];
+    const colors = ["#8d97ad", "#c9cfdb", "#6b7385", "#e0e5ef", "#aab2c3"];
     box.innerHTML = Array.from({ length: 60 }, () =>
       `<i style="left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s"></i>`).join("");
     document.body.appendChild(box);
@@ -1184,7 +1227,7 @@ function setSky(hour) {
   hero.classList.remove("t-day", "t-evening", "t-night");
   hero.classList.add("t-" + t);
   const orb = document.getElementById("sun");
-  orb.textContent = t === "night" ? "☾" : "☀";
+  orb.textContent = "🪽";
   orb.setAttribute("aria-label", t === "night" ? "Луна" : "Солнышко");
 }
 setSky();
