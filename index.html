@@ -611,6 +611,73 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
 @keyframes angelFloat{50%{transform:translateY(-8px)}}
 .egg-sun{text-shadow:0 0 24px #fff,0 0 40px rgba(141,151,173,.9)!important;animation:angelFloat 3.4s ease-in-out infinite!important}
 .confetti i.star{color:#8d97ad!important;text-shadow:0 0 8px rgba(141,151,173,.9)!important}
+
+/* ===== СТАЖИРОВКА / ВАЛЮТА / МАГАЗИН / РЕСТНИКИ ===== */
+.apply{padding:20px;margin-top:24px;display:grid;gap:14px}
+.apply:hover{transform:none;border-color:var(--line)}
+.apply h3{margin:0}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.fld-row{display:grid;grid-template-columns:1fr 110px;gap:12px}
+.fld input,.fld select,.fld textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--text);font:400 16px var(--sans)}
+.fld select option{color:#14101a}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px;cursor:pointer}
+.chips input:checked+span{background:rgba(185,140,255,.2);border-color:var(--accent);color:var(--text)}
+.chips input:focus-visible+span{outline:2px solid var(--accent)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.apply-btn{margin:0;border:0;cursor:pointer;font:600 16px var(--sans);justify-self:start}
+.apply-btn:disabled{opacity:.5;cursor:wait}
+.form-msg{min-height:1.2em;font-size:14px;margin:0}
+.form-msg.ok{color:#8fe3a8}.form-msg.bad{color:#ff9b9b}
+.wallet{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:20px;margin-top:24px}
+.wallet:hover{transform:none;border-color:var(--line)}
+.wallet-bal{font:700 38px var(--serif)}
+.wallet-btns .btn{margin:0;border:0;cursor:pointer;font:600 15px var(--sans)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.shop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;overflow:auto;
+  background:rgba(10,7,14,.7);backdrop-filter:blur(6px)}
+.shop[hidden]{display:none}
+.shop-box{position:relative;width:100%;max-width:640px;max-height:90vh;overflow:auto;padding:24px;border-radius:20px;
+  background:var(--card);border:1px solid var(--accent);color:var(--text)}
+.shop-box h3{font:700 24px var(--serif);margin-bottom:4px}
+.shop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:none;color:var(--text);cursor:pointer;font-size:15px}
+.shop-bal{color:var(--muted);margin-bottom:16px}
+.shop-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.shop-item{display:flex;flex-direction:column;gap:6px;text-align:center;padding:16px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.shop-item .ico{font-size:32px}
+.shop-item b{font-size:16px}
+.shop-item span{font-size:13px;color:var(--muted);flex:1}
+.shop-item .pr{font-weight:700;color:var(--sun)}
+.shop-item .btn{margin:6px 0 0;border:0;cursor:pointer;padding:9px 14px;font:600 14px var(--sans)}
+.shop-msg{margin-top:14px;min-height:1.2em;font-size:14px;color:var(--text)}
+.rest-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.rest-card{padding:14px 16px}
+.rest-card h3{margin:0 0 2px;font-size:17px}
+.rest-card small{display:block;margin-bottom:8px}
+.rest-badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(185,140,255,.15);color:var(--accent)}
+.rest-badge.end{background:rgba(255,130,130,.15);color:#ff9b9b}
+.adm-tabs{display:flex!important;flex-wrap:wrap}
+.adm-app p{margin-bottom:8px}
+.adm-st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(185,140,255,.15);color:var(--accent)}
+.wallet-login{display:grid;gap:12px;flex:1;min-width:min(100%,280px)}
+.wallet-login .btn{margin:0;border:0;cursor:pointer;font:600 15px var(--sans);justify-self:start}
+.wallet-side{display:grid;gap:8px;justify-items:start}
+.wallet-side .btn{margin:0;cursor:pointer;font:600 15px var(--sans)}
+.wallet-side .btn.ghost{border:1px solid var(--line)}
+.shop-confirm{margin-top:16px;padding:14px;border:1px solid var(--accent);border-radius:14px;background:rgba(185,140,255,.08)}
+.shop-confirm[hidden]{display:none}
+.shop-confirm p{margin:0 0 12px;color:var(--text)}
+.shop-confirm-btns{display:flex;gap:10px;flex-wrap:wrap}
+.shop-confirm .btn{margin:0;border:0;cursor:pointer;font:600 15px var(--sans)}
+.shop-confirm .btn.ghost{border:1px solid var(--line)}
+.shop-empty{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -626,6 +693,9 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
     <li><a href="#quiz">Тест</a></li>
     <li><a href="#rules">Правила</a></li>
     <li><a href="#admins">Админы</a></li>
+    <li><a href="#intern">Стажировка</a></li>
+    <li><a href="#currency">Валюта</a></li>
+    <li><a href="#rest">Рестники</a></li>
     <li><a href="#faq">Вопросы</a></li>
     <li><a href="#join">Как войти</a></li>
   </ul>
@@ -646,6 +716,9 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
     <a href="#quiz">Тест</a>
     <a href="#rules">Правила</a>
     <a href="#admins">Админы</a>
+    <a href="#intern">Стажировка</a>
+    <a href="#currency">Валюта</a>
+    <a href="#rest">Рестники</a>
     <a href="#bdays">ДР</a>
     <a href="#faq">Вопросы</a>
     <a href="#join">Как войти</a>
@@ -746,6 +819,89 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
   <h2>Администрация</h2>
   <p>Если есть вопрос или что-то случилось, пиши им.</p>
   <div class="grid admin-grid" id="adminGrid"></div>
+</div></section>
+
+<!-- Стажировка: форма заявки. Варианты должностей и дел — в блоке «ЗАЯВКИ» внизу страницы -->
+<section id="intern"><div class="wrap">
+  <h2>Стажировка</h2>
+  <p>Хочешь стать админом? Выбери должность и чем хочешь заниматься, и подай заявку.</p>
+  <ol>
+    <li><b>Заявка</b>Заполни форму ниже, она сразу уйдёт администраторам.</li>
+    <li><b>Ответ</b>Админы посмотрят заявку и напишут тебе в Telegram.</li>
+    <li><b>Испытательный срок</b>Помогай в беседе, следи за порядком и активностью.</li>
+    <li><b>Итог</b>Владелец решает, берёт ли тебя в администрацию.</li>
+  </ol>
+  <form class="card apply" id="internForm" novalidate>
+    <label class="fld">Твоя роль в беседе<select id="inRole"><option value="">Выбери роль</option></select></label>
+    <div class="fld-row">
+      <label class="fld">Telegram<input id="inTg" placeholder="@username" maxlength="33" autocomplete="off"></label>
+      <label class="fld">Возраст<input id="inAge" type="number" inputmode="numeric" min="14" max="99" placeholder="14+"></label>
+    </div>
+    <label class="fld">На какую должность<select id="inPos"></select></label>
+    <div class="fld">Чем хочешь заниматься (можно несколько)<div class="chips" id="inDuties"></div></div>
+    <label class="fld">Сколько времени в неделю готов уделять<select id="inHours"></select></label>
+    <label class="fld">Почему ты и есть ли опыт<textarea id="inAbout" rows="4" maxlength="800" placeholder="Расскажи о себе в паре предложений"></textarea></label>
+    <input class="hp" id="inHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn apply-btn" type="submit">Подать заявку</button>
+    <p class="form-msg" id="inMsg" role="status"></p>
+  </form>
+</div></section>
+
+<!-- Валюта и магазин: товары добавляются в админ-панели, вкладка «Магазин» -->
+<section id="currency"><div class="wrap">
+  <h2>Валюта</h2>
+  <p>✦ камни начисляют админы за активность, ивенты и конкурсы. Выбери роль и введи свой пароль, чтобы увидеть баланс.</p>
+  <div class="card wallet">
+    <form class="wallet-login" id="curForm">
+      <label class="fld">Твоя роль<select id="curRole"><option value="">Выбери роль</option></select></label>
+      <label class="fld">Пароль<input id="curPass" type="password" autocomplete="off" maxlength="40" placeholder="Пароль, который ты придумал"></label>
+      <button class="btn" type="submit" id="curShow">Показать баланс</button>
+    </form>
+    <div class="wallet-side">
+      <small>Баланс</small>
+      <div class="wallet-bal">✦ <b id="curBal">—</b></div>
+      <button class="btn ghost" id="curShopBtn" type="button">🛒 Открыть магазин</button>
+    </div>
+  </div>
+  <p class="form-msg" id="curMsg" role="status"></p>
+  <div class="grid two">
+    <div class="card"><h3>Как получить пароль</h3><p>Придумай пароль (от 6 символов) и отправь его админу в Telegram. Он внесёт его, и ты сможешь смотреть баланс. Не используй пароль от других аккаунтов.</p></div>
+    <div class="card"><h3>Как потратить</h3><p>Открой магазин, нажми «Купить» и подтверди оплату. Камни спишутся сразу, а админы выдадут награду.</p></div>
+  </div>
+</div></section>
+
+<div class="shop" id="shop" hidden>
+  <div class="shop-box" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+    <button class="shop-x" id="shopClose" type="button" aria-label="Закрыть">✕</button>
+    <h3 id="shopTitle">Магазин</h3>
+    <div class="shop-bal">Баланс: ✦ <b id="curBal2">—</b></div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="shop-confirm" id="shopConfirm" hidden>
+      <p id="shopConfirmText"></p>
+      <div class="shop-confirm-btns">
+        <button class="btn" id="shopYes" type="button">Подтвердить оплату</button>
+        <button class="btn ghost" id="shopNo" type="button">Отмена</button>
+      </div>
+    </div>
+    <p class="shop-msg" id="shopMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- Рестники: список одобренных ресов + форма заявки на рест -->
+<section id="rest"><div class="wrap">
+  <h2>Рестники</h2>
+  <p>Те, кто сейчас на ресте. Им неактив не засчитывается.</p>
+  <div class="grid rest-grid" id="restGrid"></div>
+  <form class="card apply" id="restForm" novalidate>
+    <h3>Взять рест</h3>
+    <label class="fld">Твоя роль<select id="rsRole"><option value="">Выбери роль</option></select></label>
+    <label class="fld">На сколько дней (максимум 14)<select id="rsDays"></select></label>
+    <label class="fld">Причина (можно не писать)<input id="rsWhy" maxlength="200" placeholder="Например, экзамены"></label>
+    <input class="hp" id="rsHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn apply-btn" type="submit">Подать заявку на рест</button>
+    <p class="form-msg" id="rsMsg" role="status"></p>
+    <small>Рест нельзя взять за 2 дня до чистки. Админы одобрят заявку, и ты появишься в списке.</small>
+  </form>
 </div></section>
 
 <!-- Дни рождения: список в блоке «ДНИ РОЖДЕНИЯ» в скрипте -->
@@ -992,7 +1148,7 @@ const spy = new IntersectionObserver(entries => {
       bar.scrollTo({ left: act.parentElement.offsetLeft - bar.clientWidth / 2 + act.offsetWidth / 2, behavior: "smooth" });
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["top", "fandoms", "wanted", "wish", "quiz", "rules", "admins", "faq", "join"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+["top", "fandoms", "wanted", "wish", "quiz", "rules", "admins", "intern", "currency", "rest", "faq", "join"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
 
 
@@ -1378,6 +1534,30 @@ const DB = window.__DB_MOCK || (() => {
         await b.commit();
       }
     },
+    // заявки, рест, заказы и баланс
+    async add(col, data) { const { F, db } = await fb(); await F.addDoc(F.collection(db, col), data); },
+    async listWhere(col, field, val) {
+      const { F, db } = await fb();
+      const s = await F.getDocs(F.query(F.collection(db, col), F.where(field, "==", val)));
+      return s.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async getById(col, id) { const { F, db } = await fb(); const s = await F.getDoc(F.doc(db, col, id)); return s.exists() ? s.data() : null; },
+    async listAll(col) { const { F, db } = await fb(); const s = await F.getDocs(F.collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
+    // покупка: заказ и списание баланса записываются одним пакетом (или оба, или ничего)
+    async purchase(o) {
+      const { F, db } = await fb();
+      const orderRef = F.doc(F.collection(db, "orders"));
+      const bt = F.writeBatch(db);
+      bt.set(orderRef, { role: o.role, walletId: o.walletId, item: o.item, itemName: o.itemName, price: o.price, status: "new", ts: Date.now() });
+      bt.update(F.doc(db, "wallets", o.walletId), { balance: o.newBalance, lastOrder: orderRef.id, ts: Date.now() });
+      await bt.commit();
+    },
+    async readExtra() {
+      const { F, db } = await fb();
+      const get = c => F.getDocs(F.collection(db, c)).then(s => s.docs.map(d => ({ id: d.id, ...d.data() })));
+      const [applications, rests, wallets, orders, shop, secrets] = await Promise.all([get("applications"), get("rests"), get("wallets"), get("orders"), get("shop"), get("secrets")]);
+      return { applications, rests, wallets, orders, shop, secrets };
+    },
     async user() { const { auth } = await fbAuth(); return auth.currentUser; },
     async login(email, pass) { const { U, auth } = await fbAuth(); await U.signInWithEmailAndPassword(auth, email, pass); },
     async logout() { const { U, auth } = await fbAuth(); await U.signOut(auth); }
@@ -1464,7 +1644,7 @@ if (HAS_DB || window.__DB_MOCK) {
   const strip = ({ id, ...rest }) => rest;
   const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
   const RANKS = ["Владелец", "Совладелец", "Старший админ", "Админ", "Младший админ", "Модератор"];
-  const TABS = [["members", "Участники"], ["admins", "Администрация"], ["wanted", "Ищем"], ["faq", "Вопросы"], ["quiz", "Тест"], ["more", "Ещё"]];
+  const TABS = [["members", "Участники"], ["admins", "Администрация"], ["wanted", "Ищем"], ["faq", "Вопросы"], ["quiz", "Тест"], ["apps", "Заявки"], ["coins", "Валюта"], ["shop", "Магазин"], ["more", "Ещё"]];
 
   let S = null;              // всё содержимое базы
   let tab = "members", view = null, dirty = false, q = "";
@@ -1588,6 +1768,8 @@ if (HAS_DB || window.__DB_MOCK) {
   async function load() {
     body.innerHTML = `<p class="adm-muted adm-center">Загружаю данные…</p>`;
     S = await DB.readAll();
+    S.applications = []; S.rests = []; S.wallets = []; S.orders = []; S.shop = []; S.secrets = [];
+    try { if (DB.readExtra) Object.assign(S, await DB.readExtra()); } catch (er) { console.warn(er); S.extraErr = errText(er); }
     prep();
     qd = null; qDirty = false; view = null;
     render();
@@ -1601,6 +1783,7 @@ if (HAS_DB || window.__DB_MOCK) {
     body.innerHTML = h;
     if (view && FORM_INIT[view.type]) FORM_INIT[view.type]();
     if (!view && tab === "members") renderMemberList();
+    if (!view && tab === "coins") renderCoinList();
   }
 
   function renderEmpty() {
@@ -1963,6 +2146,166 @@ if (HAS_DB || window.__DB_MOCK) {
   }
 
   /* ---------- ЕЩЁ ---------- */
+  /* ---------- ЗАЯВКИ / РЕСТ / ЗАКАЗЫ / ВАЛЮТА / МАГАЗИН ---------- */
+  const wid = n => key(n).replace(/[\/.]/g, "");
+  let cq = "";
+  // ключ кошелька = хэш от «имя + пароль». Без пароля найти чужой кошелёк нельзя.
+  async function walletKey(name, pass) {
+    const enc = new TextEncoder();
+    const km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("amahriel:" + wid(name)), iterations: 100000, hash: "SHA-256" }, km, 256);
+    return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  const fmtTs = ts => ts ? new Date(ts).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  const isoDay = add => { const d = new Date(); d.setDate(d.getDate() + add); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const STAT = { new: "Новая", accepted: "Принята", declined: "Отклонена", pending: "Ждёт ответа", approved: "Одобрен", rejected: "Отклонён", done: "Выдано" };
+  const stat = s => `<span class="adm-st">${e(STAT[s] || s)}</span>`;
+  const byNew = (a, b) => (b.ts || 0) - (a.ts || 0);
+  const extraErrCard = () => `<div class="adm-card"><h3>Раздел пока недоступен</h3><p>${e(S.extraErr)}</p>
+    <p class="adm-muted">Скорее всего, в Firebase ещё не вставлены новые правила базы. Инструкция в чате.</p></div>`;
+
+  function appCard(a) {
+    const open = a.status === "new";
+    return `<div class="adm-card adm-app"><h4 class="adm-sub">${e(a.role)} · ${e(a.tg)} ${stat(a.status)}</h4>
+      <p class="adm-muted">${fmtTs(a.ts)}</p>
+      <p><b>Должность:</b> ${e(a.position)}<br><b>Хочет заниматься:</b> ${(a.duties || []).map(e).join(", ") || "—"}<br>
+      <b>Возраст:</b> ${e(a.age)} · <b>В неделю:</b> ${e(a.hours)}</p>
+      <p><b>О себе:</b> ${e(a.about).replace(/\n/g, "<br>")}</p>
+      <div class="adm-actions">
+        ${open ? `<button class="adm-btn small" data-act="x-set" data-col="applications" data-id="${a.id}" data-st="accepted">Принять</button>
+        <button class="adm-btn ghost small" data-act="x-set" data-col="applications" data-id="${a.id}" data-st="declined">Отклонить</button>` : ""}
+        <button class="adm-btn ghost small" data-act="x-del" data-col="applications" data-id="${a.id}">Удалить</button></div></div>`;
+  }
+  function restCard(r) {
+    const pend = r.status === "pending";
+    return `<div class="adm-card adm-app"><h4 class="adm-sub">${e(r.role)} ${stat(r.status)}</h4>
+      <p class="adm-muted">${fmtTs(r.ts)}</p>
+      <p><b>Срок:</b> ${e(r.days)} дн.${r.until ? ` (до ${e(r.until)})` : ""}${r.reason ? `<br><b>Причина:</b> ${e(r.reason)}` : ""}</p>
+      <div class="adm-actions">
+        ${pend ? `<button class="adm-btn small" data-act="r-ok" data-id="${r.id}">Одобрить</button>
+        <button class="adm-btn ghost small" data-act="x-set" data-col="rests" data-id="${r.id}" data-st="rejected">Отклонить</button>` : ""}
+        <button class="adm-btn ghost small" data-act="x-del" data-col="rests" data-id="${r.id}">Удалить</button></div></div>`;
+  }
+  function orderCard(o) {
+    const open = o.status === "new";
+    return `<div class="adm-card adm-app"><h4 class="adm-sub">${e(o.role)} · ${e(o.itemName)} ${stat(o.status)}</h4>
+      <p class="adm-muted">${fmtTs(o.ts)} · оплачено ✦ ${e(o.price)}</p>
+      <div class="adm-actions">
+        ${open ? `<button class="adm-btn small" data-act="x-set" data-col="orders" data-id="${o.id}" data-st="done">Выдано</button>
+        <button class="adm-btn ghost small" data-act="o-refund" data-id="${o.id}">Отклонить и вернуть ✦</button>` : ""}
+        <button class="adm-btn ghost small" data-act="x-del" data-col="orders" data-id="${o.id}">Удалить</button></div></div>`;
+  }
+  const block = (title, list, card, openSt) => {
+    const n = list.filter(x => x.status === openSt).length;
+    return `<h4 class="adm-h">${title} <span>${n ? n + " нов." : list.length}</span></h4>` +
+      (list.length ? [...list].sort((a, b) => (b.status === openSt) - (a.status === openSt) || byNew(a, b)).map(card).join("") : `<p class="adm-muted">Пока пусто.</p>`);
+  };
+  TABVIEWS.apps = () => S.extraErr ? extraErrCard() :
+    block("Стажировка", S.applications, appCard, "new") +
+    block("Рест", S.rests, restCard, "pending") +
+    block("Заказы магазина", S.orders, orderCard, "new");
+
+  /* --- валюта: пароли и баланс --- */
+  const secOf = name => S.secrets.find(s => s.id === wid(name));
+  const walletOf = name => { const s = secOf(name); return s ? S.wallets.find(w => w.id === s.walletId) : null; };
+  TABVIEWS.coins = () => S.extraErr ? extraErrCard() :
+    `<div class="adm-card"><p class="adm-muted">1) Участник придумывает пароль (от 6 символов) и присылает тебе.<br>2) Впиши его в поле и нажми «Пароль».<br>3) Начисляй ✦ кнопкой «+», списывай «−». Участник вводит пароль на сайте и видит баланс.</p></div>
+    <input class="adm-in" id="admCSearch" type="search" placeholder="Найти роль…" value="${e(cq)}" autocomplete="off" style="margin-bottom:12px">
+    <div id="admCList"></div>`;
+  function renderCoinList() {
+    const box = document.getElementById("admCList"); if (!box) return;
+    const list = [...S.members].filter(m => !cq || key(m.name).includes(key(cq))).sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    box.innerHTML = list.length ? list.map(m => {
+      const s = secOf(m.name), w = walletOf(m.name);
+      return `<div class="adm-card adm-app"><h4 class="adm-sub">${e(m.name)}</h4>
+        <p class="adm-muted">${s && w ? `✦ ${e(w.balance || 0)} · пароль задан` : "пароль не задан"}</p>
+        <div class="adm-inline"><input class="adm-in" id="cp-${m.id}" value="${e(s ? s.pass : "")}" placeholder="пароль участника" autocomplete="off">
+          <button class="adm-btn small" data-act="c-pass" data-id="${m.id}">Пароль</button></div>
+        <div class="adm-inline" style="margin-top:8px"><input class="adm-in" id="cn-${m.id}" type="number" min="1" placeholder="сумма">
+          <button class="adm-ico" data-act="c-add" data-id="${m.id}" aria-label="Начислить">+</button>
+          <button class="adm-ico danger" data-act="c-sub" data-id="${m.id}" aria-label="Списать">−</button></div></div>`;
+    }).join("") : `<p class="adm-muted">Не найдено</p>`;
+  }
+
+  /* --- магазин: товары --- */
+  TABVIEWS.shop = () => S.extraErr ? extraErrCard() :
+    `<div class="adm-top"><button class="adm-btn" data-act="s-new">+ Добавить товар</button><span class="adm-muted">Появляется на сайте сразу</span></div>` +
+    (S.shop.length ? [...S.shop].sort((a, b) => (a.ts || 0) - (b.ts || 0)).map(x => `<div class="adm-row"><span class="ph">${e(x.icon || "🎁")}</span>
+      <div class="adm-row-t"><b>${e(x.name)}</b><small>✦ ${e(x.price)}${x.active === false ? " · скрыт" : ""}</small></div>
+      <button class="adm-ico" data-act="s-edit" data-id="${x.id}" aria-label="Изменить">✎</button>
+      <button class="adm-ico danger" data-act="x-del" data-col="shop" data-id="${x.id}" aria-label="Удалить">✕</button></div>`).join("")
+      : `<p class="adm-muted">Пока нет товаров. Нажми «+ Добавить товар».</p>`);
+  FORMS.shopitem = () => {
+    const x = view.id ? S.shop.find(y => y.id === view.id) : { name: "", icon: "🎁", desc: "", price: "", active: true };
+    return `<button class="adm-link back" data-act="back">← Назад</button>
+      <h3 class="adm-title">${view.id ? "Изменить товар" : "Новый товар"}</h3>
+      <div class="adm-card">
+      <label class="adm-f">Название<input class="adm-in" id="fSName" value="${e(x.name)}" maxlength="60" autocomplete="off"></label>
+      <label class="adm-f">Значок (эмодзи)<input class="adm-in" id="fSIcon" value="${e(x.icon || "🎁")}" maxlength="4" autocomplete="off"></label>
+      <label class="adm-f">Описание<input class="adm-in" id="fSDesc" value="${e(x.desc || "")}" maxlength="120" autocomplete="off"></label>
+      <label class="adm-f">Цена в ✦<input class="adm-in" id="fSPrice" type="number" min="1" max="100000" value="${e(x.price)}"></label>
+      <label class="adm-chip"><input type="checkbox" id="fSActive" ${x.active === false ? "" : "checked"}><span>Показывать в магазине</span></label>
+      </div>
+      <div class="adm-actions"><button class="adm-btn" data-act="s-save">Сохранить</button><button class="adm-btn ghost" data-act="back">Отмена</button></div>`;
+  };
+  async function saveShop() {
+    const name = document.getElementById("fSName").value.trim(), icon = document.getElementById("fSIcon").value.trim() || "🎁",
+      desc = document.getElementById("fSDesc").value.trim(), price = Math.round(+document.getElementById("fSPrice").value),
+      active = document.getElementById("fSActive").checked;
+    if (!name) return err("Впиши название");
+    if (!(price > 0)) return err("Цена должна быть больше нуля");
+    const old = view.id ? S.shop.find(y => y.id === view.id) : null;
+    if (await save([{ col: "shop", id: view.id || newId(), data: { name, icon, desc, price, active, ts: old ? old.ts || Date.now() : Date.now() } }], "Товар сохранён ✓")) { view = null; render(); }
+  }
+
+  async function setStatus(col, id, st) {
+    const x = S[col].find(y => y.id === id); if (!x) return;
+    if (await save([{ col, id, data: { ...strip(x), status: st } }], "Готово ✓")) render();
+  }
+  async function approveRest(id) {
+    const x = S.rests.find(y => y.id === id); if (!x) return;
+    const until = isoDay(Math.max(1, +x.days || 1));
+    if (await save([{ col: "rests", id, data: { ...strip(x), status: "approved", until } }], "Рест одобрен ✓")) render();
+  }
+  async function delExtra(col, id) {
+    if (!confirm("Удалить насовсем?")) return;
+    if (await save([{ col, id, del: true }], "Удалено")) render();
+  }
+  async function setPass(memberId) {
+    const m = S.members.find(x => x.id === memberId); if (!m) return;
+    const pass = document.getElementById("cp-" + memberId).value.trim();
+    if (pass.length < 6 || pass.length > 40) return err("Пароль: от 6 до 40 символов");
+    let newId2;
+    busy(true);
+    try { newId2 = await walletKey(m.name, pass); } catch (er) { busy(false); return err("Браузер не смог создать ключ. Открой сайт по https"); }
+    busy(false);
+    const old = secOf(m.name), oldW = old && S.wallets.find(w => w.id === old.walletId);
+    const ops = [
+      { col: "wallets", id: newId2, data: { name: m.name, balance: oldW ? oldW.balance || 0 : 0, ts: Date.now() } },
+      { col: "secrets", id: wid(m.name), data: { name: m.name, pass, walletId: newId2 } }
+    ];
+    if (old && old.walletId !== newId2) ops.push({ col: "wallets", id: old.walletId, del: true });
+    if (await save(ops, "Пароль сохранён ✓")) renderCoinList();
+  }
+  async function adjust(memberId, sign) {
+    const m = S.members.find(x => x.id === memberId); if (!m) return;
+    const w = walletOf(m.name);
+    if (!w) return err("Сначала задай участнику пароль");
+    const v = Math.round(+document.getElementById("cn-" + memberId).value);
+    if (!(v > 0)) return err("Впиши сумму больше нуля");
+    const next = (w.balance || 0) + sign * v;
+    if (next < 0) return err("Нельзя уйти в минус");
+    if (await save([{ col: "wallets", id: w.id, data: { ...strip(w), balance: next, ts: Date.now() } }], sign > 0 ? "Начислено ✓" : "Списано ✓")) renderCoinList();
+  }
+  async function refundOrder(id) {
+    const o = S.orders.find(y => y.id === id); if (!o) return;
+    if (!confirm(`Отклонить заказ и вернуть ✦ ${o.price} участнику «${o.role}»?`)) return;
+    const w = S.wallets.find(x => x.id === o.walletId);
+    const ops = [{ col: "orders", id, data: { ...strip(o), status: "rejected" } }];
+    if (w) ops.push({ col: "wallets", id: w.id, data: { ...strip(w), balance: (w.balance || 0) + (+o.price || 0), ts: Date.now() } });
+    if (await save(ops, w ? "Заказ отклонён, ✦ возвращены" : "Заказ отклонён (кошелёк не найден, баланс не менялся)")) render();
+  }
+
   TABVIEWS.more = () => `
     <div class="adm-card"><h4 class="adm-sub">Мест в беседе</h4>
       <p class="adm-muted">Для счётчика «N из 60 участников». Набор закрывается сам, когда места заканчиваются.</p>
@@ -2058,6 +2401,17 @@ if (HAS_DB || window.__DB_MOCK) {
       case "quiz-save": return saveQuiz();
       case "quiz-reset": qd = null; qDirty = false; return qRender();
       case "desc-save": return saveDescs();
+      // заявки, рест, заказы, валюта
+      case "x-set": return setStatus(b.dataset.col, id, b.dataset.st);
+      case "x-del": return delExtra(b.dataset.col, id);
+      case "r-ok": return approveRest(id);
+      case "o-refund": return refundOrder(id);
+      case "c-pass": return setPass(id);
+      case "c-add": return adjust(id, 1);
+      case "c-sub": return adjust(id, -1);
+      case "s-new": view = { type: "shopitem" }; return render();
+      case "s-edit": view = { type: "shopitem", id }; return render();
+      case "s-save": return saveShop();
       // ещё
       case "max-save": {
         const v = Math.round(+document.getElementById("fMax").value);
@@ -2071,6 +2425,7 @@ if (HAS_DB || window.__DB_MOCK) {
   body.addEventListener("input", ev => {
     const t = ev.target;
     if (t.id === "admSearch") { q = t.value; return renderMemberList(); }
+    if (t.id === "admCSearch") { cq = t.value; return renderCoinList(); }
     if (t.dataset.qtext != null) { qd[+t.dataset.qtext].q = t.value; return markQ(); }
     if (t.dataset.atext != null) { const [i, j] = t.dataset.atext.split(":").map(Number); qd[i].a[j].t = t.value; return markQ(); }
   });
@@ -2096,6 +2451,204 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) hiddenAt = Date.now();
   else if (hiddenAt && Date.now() - hiddenAt > 60000 && document.getElementById("adm").hidden) location.reload();
 });
+</script>
+<script>
+/* ===== ЗАЯВКИ =====
+   Должности и дела, из которых выбирает человек на стажировке. Добавляй и меняй строки. */
+const INTERN_POSITIONS = ["Модератор", "Младший админ", "Админ"];
+const INTERN_DUTIES = ["Встречать новичков", "Следить за правилами", "Следить за активностью", "Проводить чистки", "Ивенты и конкурсы", "Оформление и дизайн"];
+const INTERN_HOURS = ["до 3 часов", "3–7 часов", "7–14 часов", "больше 14 часов"];
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const unesc = s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
+  const wid = n => String(n).toLowerCase().replace(/ё/g, "е").replace(/[\s\-\/.]/g, "");
+  const ls = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const live = typeof HAS_DB !== "undefined" && HAS_DB && typeof DB !== "undefined" && DB.add;
+  const OFF = "Приём заявок пока не работает. Напиши владельцу в Telegram.";
+
+  function roles() {
+    const T = typeof takenRoles !== "undefined" ? takenRoles : (EMBED.takenRoles || {});
+    return [...new Set(Object.values(T).flat())].map(unesc).sort((a, b) => a.localeCompare(b, "ru"));
+  }
+  const fillRoles = sel => { roles().forEach(n => { const o = document.createElement("option"); o.value = o.textContent = n; sel.appendChild(o); }); };
+  const fillList = (sel, arr) => { sel.innerHTML = arr.map(x => `<option>${esc(x)}</option>`).join(""); };
+
+  async function send(col, data, msg, ok) {
+    if (!live) { msg.className = "form-msg bad"; msg.textContent = OFF; return false; }
+    if (Date.now() - ls.get("amr_last_" + col, 0) < 30000) { msg.className = "form-msg bad"; msg.textContent = "Подожди полминуты перед следующей отправкой."; return false; }
+    msg.className = "form-msg"; msg.textContent = "Отправляю…";
+    try {
+      await DB.add(col, { ...data, ts: Date.now() });
+      ls.set("amr_last_" + col, Date.now());
+      msg.className = "form-msg ok"; msg.textContent = ok; return true;
+    } catch (er) {
+      console.error(er);
+      msg.className = "form-msg bad"; msg.textContent = "Не получилось отправить. Попробуй позже или напиши владельцу в Telegram.";
+      return false;
+    }
+  }
+  const bad = (msg, t) => { msg.className = "form-msg bad"; msg.textContent = t; };
+
+  /* ----- стажировка ----- */
+  function initIntern() {
+    fillRoles($("inRole")); fillList($("inPos"), INTERN_POSITIONS); fillList($("inHours"), INTERN_HOURS);
+    $("inDuties").innerHTML = INTERN_DUTIES.map(d => `<label><input type="checkbox" value="${esc(d)}"><span>${esc(d)}</span></label>`).join("");
+    $("internForm").addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const msg = $("inMsg");
+      if ($("inHp").value) return;
+      const role = $("inRole").value, tgRaw = $("inTg").value.trim().replace(/^@/, ""), age = Math.round(+$("inAge").value);
+      const duties = [...$("inDuties").querySelectorAll("input:checked")].map(i => i.value), about = $("inAbout").value.trim();
+      if (!role) return bad(msg, "Выбери свою роль.");
+      if (!/^[A-Za-z0-9_]{5,32}$/.test(tgRaw)) return bad(msg, "Впиши Telegram в виде @username (латиницей).");
+      if (!(age >= 14 && age < 100)) return bad(msg, "Возраст должен быть 14 или больше.");
+      if (!duties.length) return bad(msg, "Выбери хотя бы одно, чем хочешь заниматься.");
+      if (about.length < 20) return bad(msg, "Расскажи о себе чуть подробнее (хотя бы пара предложений).");
+      const btn = ev.submitter || ev.target.querySelector("button"); btn.disabled = true;
+      const okSent = await send("applications", { type: "intern", role, tg: "@" + tgRaw, age, position: $("inPos").value, duties, hours: $("inHours").value, about, status: "new" },
+        msg, "Заявка отправлена! Админы напишут тебе в Telegram.");
+      btn.disabled = false;
+      if (okSent) { $("inAbout").value = ""; $("inDuties").querySelectorAll("input").forEach(i => i.checked = false); }
+    });
+  }
+
+  /* ----- рест ----- */
+  function hoursToCleanup() {   // чистка: воскресенье 21:00 МСК = 18:00 UTC
+    const n = new Date();
+    let t = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 18, 0, 0) + ((7 - n.getUTCDay()) % 7) * 864e5;
+    if (t <= n.getTime()) t += 7 * 864e5;
+    return (t - n.getTime()) / 36e5;
+  }
+  function initRest() {
+    fillRoles($("rsRole"));
+    $("rsDays").innerHTML = Array.from({ length: 14 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+    $("restForm").addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const msg = $("rsMsg");
+      if ($("rsHp").value) return;
+      const role = $("rsRole").value, days = +$("rsDays").value, reason = $("rsWhy").value.trim().slice(0, 200);
+      if (!role) return bad(msg, "Выбери свою роль.");
+      if (hoursToCleanup() < 48) return bad(msg, "Рест нельзя взять за 2 дня до чистки. Подай заявку после чистки.");
+      const btn = ev.submitter || ev.target.querySelector("button"); btn.disabled = true;
+      const okSent = await send("rests", { role, days, reason, status: "pending" }, msg, "Заявка на рест отправлена! Когда админы одобрят, ты появишься в списке.");
+      btn.disabled = false;
+      if (okSent) $("rsWhy").value = "";
+    });
+    loadRests();
+  }
+  async function loadRests() {
+    const box = $("restGrid");
+    if (!live) { box.innerHTML = ""; return; }
+    try {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const list = (await DB.listWhere("rests", "status", "approved"))
+        .map(r => ({ ...r, left: Math.ceil((new Date(r.until) - now) / 864e5) }))
+        .filter(r => r.until && r.left >= 0).sort((a, b) => a.left - b.left);
+      box.innerHTML = list.length ? list.map(r => {
+        const d = new Date(r.until).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+        const t = r.left === 0 ? "заканчивается сегодня" : "осталось " + r.left + " дн.";
+        return `<div class="card rest-card"><h3>${esc(r.role)}</h3>${r.reason ? `<small>${esc(r.reason)}</small>` : ""}` +
+          `<span class="rest-badge${r.left <= 2 ? " end" : ""}">${t} · до ${d}</span></div>`;
+      }).join("") : `<p>Сейчас на ресте никого нет.</p>`;
+    } catch (er) { console.warn(er); box.innerHTML = ""; }
+  }
+
+  /* ----- валюта и магазин ----- */
+  async function walletKey(name, pass) {   // тот же расчёт, что в админ-панели
+    const enc = new TextEncoder();
+    const km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("amahriel:" + wid(name)), iterations: 100000, hash: "SHA-256" }, km, 256);
+    return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  let walletId = null, bal = null, shopItems = [], pending = null, fails = 0, lockUntil = 0;
+  function setBal(v) {
+    bal = v;
+    $("curBal").textContent = $("curBal2").textContent = v === null ? "—" : v;
+    drawShop();
+  }
+  function drawShop() {
+    $("shopGrid").innerHTML = shopItems.length ? shopItems.map(it =>
+      `<div class="shop-item"><div class="ico">${esc(it.icon || "🎁")}</div><b>${esc(it.name)}</b><span>${esc(it.desc || "")}</span>` +
+      `<div class="pr">✦ ${esc(it.price)}</div><button class="btn" type="button" data-buy="${esc(it.id)}"${bal === null || bal < it.price ? " disabled" : ""}>Купить</button></div>`
+    ).join("") : `<p class="shop-empty">Магазин пока пуст.</p>`;
+  }
+  async function loadShop() {
+    if (!live || !DB.listAll) return;
+    try {
+      shopItems = (await DB.listAll("shop")).filter(x => x.active !== false && x.price > 0).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    } catch (er) { console.warn(er); }
+    drawShop();
+  }
+  async function unlock(ev) {
+    ev.preventDefault();
+    const msg = $("curMsg"), role = $("curRole").value, pass = $("curPass").value.trim();
+    if (!role) return bad(msg, "Выбери свою роль.");
+    if (!pass) return bad(msg, "Введи пароль.");
+    if (!live) return bad(msg, OFF);
+    if (Date.now() < lockUntil) return bad(msg, "Слишком много неверных попыток. Подожди полминуты.");
+    msg.className = "form-msg"; msg.textContent = "Проверяю…";
+    try {
+      const id = await walletKey(role, pass), w = await DB.getById("wallets", id);
+      if (!w) {
+        walletId = null; setBal(null);
+        if (++fails >= 5) { fails = 0; lockUntil = Date.now() + 30000; }
+        return bad(msg, "Пароль не подошёл, или админ ещё не внёс его. Проверь роль и пароль.");
+      }
+      fails = 0; walletId = id; setBal(w.balance || 0);
+      $("curPass").value = ""; msg.className = "form-msg ok"; msg.textContent = "Готово! Баланс показан.";
+    } catch (er) {
+      console.error(er); bad(msg, "Не получилось проверить. Попробуй позже.");
+    }
+  }
+  function initCoins() {
+    fillRoles($("curRole"));
+    $("curForm").addEventListener("submit", unlock);
+    $("curRole").addEventListener("change", () => { walletId = null; setBal(null); $("curMsg").textContent = ""; });
+    const shop = $("shop");
+    const closeShop = () => { shop.hidden = true; $("shopConfirm").hidden = true; pending = null; document.body.style.overflow = ""; };
+    $("curShopBtn").addEventListener("click", () => {
+      const m = $("shopMsg"); m.className = "shop-msg";
+      m.textContent = walletId ? "" : "Чтобы покупать, сначала введи пароль и нажми «Показать баланс».";
+      shop.hidden = false; document.body.style.overflow = "hidden"; drawShop();
+    });
+    $("shopClose").addEventListener("click", closeShop);
+    shop.addEventListener("click", e => { if (e.target === shop) closeShop(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !shop.hidden) closeShop(); });
+    $("shopGrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-buy]"); if (!b) return;
+      const it = shopItems.find(x => x.id === b.dataset.buy);
+      if (!it || bal === null || bal < it.price) return;
+      pending = it; $("shopMsg").textContent = "";
+      $("shopConfirmText").textContent = "Купить «" + it.name + "» за ✦ " + it.price + "? После оплаты останется ✦ " + (bal - it.price) + ".";
+      $("shopConfirm").hidden = false;
+    });
+    $("shopNo").addEventListener("click", () => { pending = null; $("shopConfirm").hidden = true; });
+    $("shopYes").addEventListener("click", async () => {
+      const it = pending, role = $("curRole").value, msg = $("shopMsg"), yes = $("shopYes");
+      if (!it || !walletId || !DB.purchase) return;
+      yes.disabled = true; msg.className = "shop-msg"; msg.textContent = "Оплачиваю…";
+      try {
+        const w = await DB.getById("wallets", walletId), cur = w ? (w.balance || 0) : 0;
+        if (cur < it.price) { setBal(cur); msg.textContent = "Не хватает ✦. Сейчас на балансе " + cur + "."; }
+        else {
+          await DB.purchase({ walletId, role, item: it.id, itemName: it.name, price: it.price, newBalance: cur - it.price });
+          setBal(cur - it.price);
+          msg.textContent = "Куплено: «" + it.name + "». ✦ " + it.price + " списаны, админы скоро выдадут награду.";
+        }
+      } catch (er) {
+        console.error(er); msg.textContent = "Не получилось оплатить, баланс не изменился. Попробуй ещё раз.";
+      } finally { yes.disabled = false; pending = null; $("shopConfirm").hidden = true; }
+    });
+  }
+
+  const ready = typeof siteReady !== "undefined" ? siteReady : Promise.resolve();
+  ready.then(() => { initIntern(); initRest(); initCoins(); loadShop(); });
+})();
 </script>
 </body>
 </html>
