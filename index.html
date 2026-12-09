@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝ — флуд по Genshin Impact и HSR</title>
+<title>𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝ — флуд по Genshin Impact, HSR и ZZZ</title>
 <meta name="description" content="Telegram-беседа по Genshin Impact, Honkai: Star Rail и Zanless Zone Zero: флуд и общение обо всём.">
 <meta property="og:title" content="𝐀𝗠⃝𝗔𝗛ᩘ𝗥𝗜⃟𝕰𝗟⃝">
 <meta property="og:description" content="Флуд по Genshin Impact, Honkai: Star Rail и Zanless Zone Zero, общение обо всём.">
@@ -706,9 +706,9 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
 <!-- Hero -->
 <section class="hero" id="top"><div class="stars" aria-hidden="true"></div><div class="sunrays" aria-hidden="true"></div><button class="sun" id="sun" type="button" aria-label="Ангел">🪽</button><div class="wrap">
   <p>Флуд по Genshin Impact и Honkai: Star Rail · 14+</p>
-  <h1>Болтаем, пока <em>крутятся баннеры</em></h1>
+  <h1>Болтаем, пока <em>крутятся баннера</em></h1>
   <p style="margin-top:16px">Болтаем обо всём подряд: крутки, новые патчи, любимые персонажи и просто как прошёл день.</p>
-  <div class="together"><span class="t-ico" aria-hidden="true">✦</span> Мы вместе уже <b id="togetherDays">0</b> <span id="togetherWord">дней</span> <small>с 10 октября 2026</small></div>
+  <div class="together"><span class="t-ico" aria-hidden="true">✦</span> Мы вместе уже <b id="togetherDays">0</b> <span id="togetherWord">дней</span> <small>с 10 декабря 2026</small></div>
   <nav class="sections" aria-label="Разделы">
     <a href="#fandoms">Роли</a>
     <a href="#wanted">Ищем</a>
@@ -1391,7 +1391,7 @@ setInterval(() => setSky(), 5 * 60e3);
 
 
 /* ===== «МЫ ВМЕСТЕ УЖЕ N ДНЕЙ» — дата основания беседы (по Москве) ===== */
-const foundedDate = { y: 2026, m: 10, d: 10 };
+const foundedDate = { y: 2026, m: 12, d: 10 };
 (() => {
   const msk = new Date(Date.now() + 3 * 3600e3);
   const diff = Math.round((Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate()) -
@@ -1401,7 +1401,7 @@ const foundedDate = { y: 2026, m: 10, d: 10 };
   const el = document.getElementById("togetherDays");
   if (diff < 0) {   // до открытия флуда: обратный отсчёт
     const left = -diff;
-    el.closest(".together").innerHTML = `<span class="t-ico" aria-hidden="true">✦</span> Флуд откроется через <b>${left}</b> ${word(left)} <small>10 октября 2026</small>`;
+    el.closest(".together").innerHTML = `<span class="t-ico" aria-hidden="true">✦</span> Флуд откроется через <b>${left}</b> ${word(left)} <small>10 декабря 2026</small>`;
     return;
   }
   document.getElementById("togetherWord").textContent = word(days);
