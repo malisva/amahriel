@@ -511,6 +511,15 @@ textarea.adm-in{resize:vertical;line-height:1.45}
 .adm-actions{display:flex;gap:10px;flex-wrap:wrap}
 .adm-inline{display:flex;gap:8px;align-items:center}
 .adm-inline .adm-in{max-width:120px}
+
+.adm-drop{display:grid;gap:8px;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.adm-drop-1,.adm-drop-2{display:flex;gap:8px;align-items:center}
+.adm-drop .d-ico{width:58px;flex:none;text-align:center}
+.adm-drop .d-name{flex:1;min-width:0}
+.adm-drop .d-rar{flex:1;min-width:0}
+.adm-drop .adm-w{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);flex:none}
+.adm-drop .d-w{width:84px}
+.adm-drop .d-pct{font:600 13px var(--sans);color:var(--text);white-space:nowrap;min-width:56px;text-align:right}
 .adm-note{font-size:14px;color:var(--muted);padding:12px 14px;border-radius:12px;background:rgba(185,140,255,.08);border:1px solid rgba(185,140,255,.25);margin-bottom:10px}
 .adm-warn{font-size:14px;padding:10px 14px;border-radius:12px;background:rgba(255,143,163,.08);border:1px solid rgba(255,143,163,.35);margin-bottom:10px}
 .adm-warn.soft{background:rgba(255,207,122,.06);border-color:rgba(255,207,122,.3);color:var(--muted)}
@@ -678,6 +687,48 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
 .shop-confirm .btn{margin:0;border:0;cursor:pointer;font:600 15px var(--sans)}
 .shop-confirm .btn.ghost{border:1px solid var(--line)}
 .shop-empty{color:var(--muted)}
+
+/* ===== Рандомный бокс в магазине ===== */
+.shop-h{font:700 17px var(--serif);margin:18px 0 10px;color:var(--muted)}
+.box-card{display:grid;gap:8px;justify-items:center;text-align:center;padding:18px;margin-bottom:12px;border-radius:16px;
+  border:1px solid var(--accent);background:linear-gradient(160deg,rgba(185,140,255,.18),rgba(255,207,122,.08))}
+.box-card .ico{font-size:46px;line-height:1}
+.box-card b{font-size:18px}
+.box-card .box-desc{font-size:13px;color:var(--muted)}
+.box-card .pr{font-weight:700;color:var(--sun)}
+.box-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.box-card .btn{margin:0;border:0;cursor:pointer;padding:9px 16px;font:600 14px var(--sans)}
+.box-card .btn.ghost{border:1px solid var(--line)}
+.box-drops{list-style:none;padding:0;margin:4px 0 0;width:100%;display:grid;gap:6px;text-align:left}
+.box-drops li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;border:1px solid var(--rc);background:rgba(255,255,255,.55)}
+.box-drops li span{font-size:20px}
+.box-drops li em{flex:1;font-style:normal;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.box-drops li small{font-size:12px;color:var(--text);opacity:.75;white-space:nowrap}
+.boxfx{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;overflow:auto;
+  background:radial-gradient(circle at 50% 40%,rgba(58,20,52,.92),rgba(8,5,12,.96))}
+.boxfx[hidden]{display:none}
+.boxfx-in{text-align:center;width:100%;max-width:340px}
+.boxfx-gift{font-size:110px;line-height:1;display:inline-block;filter:drop-shadow(0 0 24px rgba(185,140,255,.7))}
+.boxfx.shake .boxfx-gift{animation:boxShake .5s ease-in-out 3}
+.boxfx.reveal .boxfx-gift,.boxfx.reveal .boxfx-wait{display:none}
+.boxfx-wait{margin-top:14px;color:#d9d2e6}
+.boxfx-prize{opacity:0;transform:scale(.5)}
+.boxfx.reveal .boxfx-prize{animation:boxPop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+.prize-card{position:relative;padding:28px 20px;border-radius:20px;border:2px solid var(--rc);background:var(--card);
+  box-shadow:0 0 50px var(--rc),inset 0 0 30px rgba(255,255,255,.05)}
+.prize-card .p-ico{font-size:72px;line-height:1.1}
+.prize-card .p-rar{display:block;margin:6px 0 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rc)}
+.prize-card b{display:block;font:700 22px var(--serif);overflow-wrap:anywhere}
+.boxfx-note{margin:14px 0 0;font-size:13px;color:#d9d2e6}
+.boxfx-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.boxfx-btns .btn{margin:0;border:0;cursor:pointer;font:600 15px var(--sans)}
+.boxfx-btns .btn.ghost{border:1px solid rgba(255,255,255,.55);color:#fff;background:none}
+@keyframes boxShake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(10deg) scale(1.12)}60%{transform:rotate(-8deg) scale(1.2)}80%{transform:rotate(6deg) scale(1.28)}}
+@keyframes boxPop{0%{opacity:0;transform:scale(.5) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  .boxfx.shake .boxfx-gift{animation:none}
+  .boxfx.reveal .boxfx-prize{animation:none;opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -875,6 +926,7 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
     <button class="shop-x" id="shopClose" type="button" aria-label="Закрыть">✕</button>
     <h3 id="shopTitle">Магазин</h3>
     <div class="shop-bal">Баланс: ✦ <b id="curBal2">—</b></div>
+    <div id="boxList"></div>
     <div class="shop-grid" id="shopGrid"></div>
     <div class="shop-confirm" id="shopConfirm" hidden>
       <p id="shopConfirmText"></p>
@@ -884,6 +936,19 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
       </div>
     </div>
     <p class="shop-msg" id="shopMsg" role="status"></p>
+  </div>
+</div>
+
+<!-- Открытие рандомного бокса -->
+<div class="boxfx" id="boxFx" hidden role="dialog" aria-modal="true" aria-label="Открытие бокса">
+  <div class="boxfx-in">
+    <div class="boxfx-gift" id="boxFxGift" aria-hidden="true">🎁</div>
+    <p class="boxfx-wait" id="boxFxWait">Открываем…</p>
+    <div class="boxfx-prize" id="boxFxPrize" aria-live="polite"></div>
+    <div class="boxfx-btns" id="boxFxBtns" hidden>
+      <button class="btn" id="boxFxAgain" type="button">Открыть ещё</button>
+      <button class="btn ghost" id="boxFxClose" type="button">Закрыть</button>
+    </div>
   </div>
 </div>
 
@@ -1583,6 +1648,7 @@ function toRemote(d) {
   R.faq = (main.faq || []).map(f => ({ q: e(f.q), a: e(f.a).replace(/\n/g, "<br>") }));
   R.quizQuestions = (main.quiz || []).map(q => ({ q: e(q.q), a: (q.a || []).map(o => [e(o.t), (o.who || []).map(e)]) }));
   if (main.maxMembers) R.maxMembers = main.maxMembers;
+  if (main.intern) R.intern = main.intern;
   return R;
 }
 
@@ -1593,6 +1659,13 @@ function runSite() {
   const faqBox = document.getElementById("faqList");
   EMBED.faq = [...faqBox.querySelectorAll(".faq-item")].map(d => ({
     q: d.querySelector("summary").textContent.trim(), a: d.querySelector("p").textContent.trim() }));
+  { // то, что записано в файле: нужно админке для кнопки «Вернуть как в файле»
+    const ip = document.querySelector("#intern .wrap > p"), io = document.querySelector("#intern ol");
+    EMBED.internText = {
+      intro: ip ? ip.textContent.trim() : "",
+      steps: io ? [...io.querySelectorAll("li")].map(li => ({ t: li.querySelector("b").textContent.trim(), d: li.textContent.replace(li.querySelector("b").textContent, "").trim() })) : []
+    };
+  }
   if (window.REMOTE) {
     Object.keys(photos).forEach(k => delete photos[k]);
     Object.assign(photos, REMOTE.photos);
@@ -1601,6 +1674,11 @@ function runSite() {
       <summary>${f.q}<i aria-hidden="true"></i></summary>
       <p>${f.a}</p>
     </details>`).join("");
+  }
+  if (window.REMOTE && REMOTE.intern) {
+    const I = REMOTE.intern, ip = document.querySelector("#intern .wrap > p"), io = document.querySelector("#intern ol");
+    if (I.intro && ip) ip.textContent = I.intro;
+    if (I.steps && I.steps.length && io) io.innerHTML = I.steps.map(x => `<li><b>${escHTML(x.t)}</b>${escHTML(x.d)}</li>`).join("");
   }
   document.querySelectorAll("script.site-main").forEach(s => {
     const n = document.createElement("script");
@@ -1644,7 +1722,7 @@ if (HAS_DB || window.__DB_MOCK) {
   const strip = ({ id, ...rest }) => rest;
   const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
   const RANKS = ["Владелец", "Совладелец", "Старший админ", "Админ", "Младший админ", "Модератор"];
-  const TABS = [["members", "Участники"], ["admins", "Администрация"], ["wanted", "Ищем"], ["faq", "Вопросы"], ["quiz", "Тест"], ["apps", "Заявки"], ["coins", "Валюта"], ["shop", "Магазин"], ["more", "Ещё"]];
+  const TABS = [["members", "Участники"], ["admins", "Администрация"], ["wanted", "Ищем"], ["faq", "Вопросы"], ["quiz", "Тест"], ["apps", "Заявки"], ["intern", "Стажировка"], ["coins", "Валюта"], ["shop", "Магазин"], ["more", "Ещё"]];
 
   let S = null;              // всё содержимое базы
   let tab = "members", view = null, dirty = false, q = "";
@@ -2227,14 +2305,78 @@ if (HAS_DB || window.__DB_MOCK) {
     }).join("") : `<p class="adm-muted">Не найдено</p>`;
   }
 
-  /* --- магазин: товары --- */
-  TABVIEWS.shop = () => S.extraErr ? extraErrCard() :
-    `<div class="adm-top"><button class="adm-btn" data-act="s-new">+ Добавить товар</button><span class="adm-muted">Появляется на сайте сразу</span></div>` +
-    (S.shop.length ? [...S.shop].sort((a, b) => (a.ts || 0) - (b.ts || 0)).map(x => `<div class="adm-row"><span class="ph">${e(x.icon || "🎁")}</span>
+  /* --- магазин: товары и рандомные боксы --- */
+  const isBox = x => x.kind === "box";
+  const RARS = [["common", "Обычный"], ["rare", "Редкий"], ["epic", "Эпический"], ["legendary", "Легендарный"]];
+  const byTs = (a, b) => (a.ts || 0) - (b.ts || 0);
+  TABVIEWS.shop = () => {
+    if (S.extraErr) return extraErrCard();
+    const items = S.shop.filter(x => !isBox(x)).sort(byTs), bxs = S.shop.filter(isBox).sort(byTs);
+    const boxRow = x => `<div class="adm-row"><span class="ph">${e(x.icon || "🎁")}</span>
+      <div class="adm-row-t"><b>${e(x.name)}</b><small>✦ ${e(x.price)} · предметов: ${(x.drops || []).length}${x.active === false ? " · скрыт" : ""}</small></div>
+      <button class="adm-ico" data-act="b-edit" data-id="${x.id}" aria-label="Изменить">✎</button>
+      <button class="adm-ico danger" data-act="x-del" data-col="shop" data-id="${x.id}" aria-label="Удалить">✕</button></div>`;
+    const itemRow = x => `<div class="adm-row"><span class="ph">${e(x.icon || "🎁")}</span>
       <div class="adm-row-t"><b>${e(x.name)}</b><small>✦ ${e(x.price)}${x.active === false ? " · скрыт" : ""}</small></div>
       <button class="adm-ico" data-act="s-edit" data-id="${x.id}" aria-label="Изменить">✎</button>
-      <button class="adm-ico danger" data-act="x-del" data-col="shop" data-id="${x.id}" aria-label="Удалить">✕</button></div>`).join("")
-      : `<p class="adm-muted">Пока нет товаров. Нажми «+ Добавить товар».</p>`);
+      <button class="adm-ico danger" data-act="x-del" data-col="shop" data-id="${x.id}" aria-label="Удалить">✕</button></div>`;
+    return `<h4 class="adm-h">Рандомные боксы</h4>
+      <div class="adm-top"><button class="adm-btn" data-act="b-new">+ Добавить бокс</button><span class="adm-muted">Участник платит, предмет выпадает сразу</span></div>` +
+      (bxs.length ? bxs.map(boxRow).join("") : `<p class="adm-muted">Боксов пока нет. Нажми «+ Добавить бокс».</p>`) +
+      `<h4 class="adm-h">Обычные товары</h4>
+      <div class="adm-top"><button class="adm-btn" data-act="s-new">+ Добавить товар</button><span class="adm-muted">Появляется на сайте сразу</span></div>` +
+      (items.length ? items.map(itemRow).join("") : `<p class="adm-muted">Пока нет товаров. Нажми «+ Добавить товар».</p>`);
+  };
+  const dropRow = d => `<div class="adm-drop" data-did="${e(d.id || "")}">
+    <div class="adm-drop-1"><input class="adm-in d-ico" value="${e(d.icon || "🎁")}" maxlength="4" aria-label="Значок предмета" autocomplete="off">
+      <input class="adm-in d-name" value="${e(d.name || "")}" maxlength="60" placeholder="Название предмета" aria-label="Название предмета" autocomplete="off">
+      <button type="button" class="adm-ico danger" data-act="d-del" aria-label="Убрать предмет">✕</button></div>
+    <div class="adm-drop-2"><select class="adm-in d-rar" aria-label="Редкость">${RARS.map(([k, t]) => `<option value="${k}" ${(d.rarity || "common") === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <label class="adm-w">Вес<input class="adm-in d-w" type="number" min="1" max="100000" value="${e(d.weight || 10)}"></label>
+      <span class="d-pct"></span></div></div>`;
+  function updatePct() {
+    const rows = [...document.querySelectorAll("#fDrops .adm-drop")];
+    const ws = rows.map(r => Math.max(0, +r.querySelector(".d-w").value || 0)), sum = ws.reduce((a, b) => a + b, 0);
+    rows.forEach((r, i) => r.querySelector(".d-pct").textContent = sum > 0 && ws[i] > 0 ? "≈ " + (Math.round(ws[i] / sum * 1000) / 10) + "%" : "—");
+  }
+  FORMS.shopbox = () => {
+    const x = view.id ? S.shop.find(y => y.id === view.id) : { name: "", icon: "🎁", desc: "", price: "", active: true, showOdds: true, drops: [{}] };
+    return `<button class="adm-link back" data-act="back">← Назад</button>
+      <h3 class="adm-title">${view.id ? "Изменить бокс" : "Новый бокс"}</h3>
+      <div class="adm-card">
+      <label class="adm-f">Название бокса<input class="adm-in" id="fBName" value="${e(x.name)}" maxlength="60" autocomplete="off"></label>
+      <label class="adm-f">Значок (эмодзи)<input class="adm-in" id="fBIcon" value="${e(x.icon || "🎁")}" maxlength="4" autocomplete="off"></label>
+      <label class="adm-f">Описание<input class="adm-in" id="fBDesc" value="${e(x.desc || "")}" maxlength="120" autocomplete="off"></label>
+      <label class="adm-f">Цена одного открытия в ✦<input class="adm-in" id="fBPrice" type="number" min="1" max="100000" value="${e(x.price)}"></label>
+      <label class="adm-chip"><input type="checkbox" id="fBActive" ${x.active === false ? "" : "checked"}><span>Показывать в магазине</span></label>
+      <label class="adm-chip"><input type="checkbox" id="fBOdds" ${x.showOdds === false ? "" : "checked"}><span>Показывать участникам шансы</span></label>
+      </div>
+      <h4 class="adm-h">Что может выпасть</h4>
+      <p class="adm-muted" style="margin-bottom:10px">Вес — это шанс: чем число больше, тем чаще предмет выпадает. Проценты считаются сами.</p>
+      <div id="fDrops">${(x.drops && x.drops.length ? x.drops : [{}]).map(dropRow).join("")}</div>
+      <button type="button" class="adm-btn ghost small" data-act="d-add" style="margin-bottom:16px">+ Добавить предмет</button>
+      <div class="adm-actions"><button class="adm-btn" data-act="b-save">Сохранить бокс</button><button class="adm-btn ghost" data-act="back">Отмена</button></div>`;
+  };
+  FORM_INIT.shopbox = updatePct;
+  async function saveBox() {
+    const g = id => document.getElementById(id);
+    const name = g("fBName").value.trim(), icon = g("fBIcon").value.trim() || "🎁", desc = g("fBDesc").value.trim(),
+      price = Math.round(+g("fBPrice").value), active = g("fBActive").checked, showOdds = g("fBOdds").checked;
+    if (!name) return err("Впиши название бокса");
+    if (!(price > 0)) return err("Цена должна быть больше нуля");
+    const drops = []; let bad = null;
+    document.querySelectorAll("#fDrops .adm-drop").forEach(r => {
+      const n = r.querySelector(".d-name").value.trim(); if (!n) return;
+      const w = Math.round(+r.querySelector(".d-w").value);
+      if (!(w > 0) && !bad) bad = n;
+      drops.push({ id: r.dataset.did || newId(), name: n, icon: r.querySelector(".d-ico").value.trim() || "🎁", rarity: r.querySelector(".d-rar").value, weight: w });
+    });
+    if (bad) return err(`У предмета «${bad}» вес должен быть больше нуля`);
+    if (!drops.length) return err("Добавь хотя бы один предмет с названием");
+    if (drops.length > 60) return err("Слишком много предметов, максимум 60");
+    const old = view.id ? S.shop.find(y => y.id === view.id) : null;
+    if (await save([{ col: "shop", id: view.id || newId(), data: { kind: "box", name, icon, desc, price, active, showOdds, drops, ts: old ? old.ts || Date.now() : Date.now() } }], "Бокс сохранён ✓")) { view = null; render(); }
+  }
   FORMS.shopitem = () => {
     const x = view.id ? S.shop.find(y => y.id === view.id) : { name: "", icon: "🎁", desc: "", price: "", active: true };
     return `<button class="adm-link back" data-act="back">← Назад</button>
@@ -2306,6 +2448,58 @@ if (HAS_DB || window.__DB_MOCK) {
     if (await save(ops, w ? "Заказ отклонён, ✦ возвращены" : "Заказ отклонён (кошелёк не найден, баланс не менялся)")) render();
   }
 
+  /* --- стажировка: текст, шаги и списки для формы заявки --- */
+  const lines = t => t.split("\n").map(x => x.trim()).filter(Boolean);
+  const internNow = () => {
+    const I = S.main.intern || {}, T = EMBED.internText || { intro: "", steps: [] };
+    return {
+      intro: I.intro != null ? I.intro : T.intro,
+      steps: I.steps && I.steps.length ? I.steps : T.steps,
+      positions: I.positions && I.positions.length ? I.positions : INTERN_POSITIONS,
+      duties: I.duties && I.duties.length ? I.duties : INTERN_DUTIES,
+      hours: I.hours && I.hours.length ? I.hours : INTERN_HOURS
+    };
+  };
+  const stepRow = x => `<div class="adm-drop adm-step"><div class="adm-drop-1">
+    <input class="adm-in d-name s-t" value="${e(x.t || "")}" maxlength="60" placeholder="Название шага" aria-label="Название шага" autocomplete="off">
+    <button type="button" class="adm-ico" data-act="i-up" aria-label="Выше">↑</button>
+    <button type="button" class="adm-ico" data-act="i-down" aria-label="Ниже">↓</button>
+    <button type="button" class="adm-ico danger" data-act="i-del" aria-label="Убрать шаг">✕</button></div>
+    <input class="adm-in s-d" value="${e(x.d || "")}" maxlength="200" placeholder="Описание шага" aria-label="Описание шага" autocomplete="off"></div>`;
+  TABVIEWS.intern = () => {
+    const I = internNow();
+    return `<div class="adm-card"><p class="adm-muted">Здесь меняется всё, что видно в разделе «Стажировка» на сайте. Заявки смотри во вкладке «Заявки».</p></div>
+      <div class="adm-card">
+      <label class="adm-f">Вводный текст<textarea class="adm-in" id="fIIntro" rows="2" maxlength="300">${e(I.intro)}</textarea></label></div>
+      <h4 class="adm-h">Шаги</h4>
+      <div id="fISteps">${I.steps.map(stepRow).join("")}</div>
+      <button type="button" class="adm-btn ghost small" data-act="i-add" style="margin-bottom:16px">+ Добавить шаг</button>
+      <div class="adm-card">
+      <label class="adm-f">Должности (каждая с новой строки)<textarea class="adm-in" id="fIPos" rows="4">${e(I.positions.join("\n"))}</textarea></label>
+      <label class="adm-f">Чем можно заниматься (каждое с новой строки)<textarea class="adm-in" id="fIDuties" rows="7">${e(I.duties.join("\n"))}</textarea></label>
+      <label class="adm-f">Сколько времени в неделю (каждый вариант с новой строки)<textarea class="adm-in" id="fIHours" rows="4">${e(I.hours.join("\n"))}</textarea></label>
+      </div>
+      <div class="adm-actions"><button class="adm-btn" data-act="i-save">Сохранить</button>
+      <button class="adm-btn ghost" data-act="i-reset">Вернуть как в файле</button></div>`;
+  };
+  async function saveIntern() {
+    const g = id => document.getElementById(id);
+    const steps = [...document.querySelectorAll("#fISteps .adm-step")].map(r => ({ t: r.querySelector(".s-t").value.trim(), d: r.querySelector(".s-d").value.trim() })).filter(x => x.t || x.d);
+    const intern = { intro: g("fIIntro").value.trim(), steps, positions: lines(g("fIPos").value), duties: lines(g("fIDuties").value), hours: lines(g("fIHours").value) };
+    if (!steps.length) return err("Добавь хотя бы один шаг");
+    if (steps.some(x => !x.t)) return err("У каждого шага должно быть название");
+    if (!intern.positions.length) return err("Впиши хотя бы одну должность");
+    if (!intern.duties.length) return err("Впиши хотя бы одно занятие");
+    if (!intern.hours.length) return err("Впиши хотя бы один вариант времени");
+    const main = clone(S.main); main.intern = intern;
+    if (await save([mainOp(main)], "Стажировка сохранена ✓")) render();
+  }
+  async function resetIntern() {
+    if (!confirm("Вернуть текст и списки стажировки к тем, что записаны в файле сайта?")) return;
+    const main = clone(S.main); delete main.intern;
+    if (await save([mainOp(main)], "Возвращено как в файле ✓")) render();
+  }
+
   TABVIEWS.more = () => `
     <div class="adm-card"><h4 class="adm-sub">Мест в беседе</h4>
       <p class="adm-muted">Для счётчика «N из 60 участников». Набор закрывается сам, когда места заканчиваются.</p>
@@ -2331,7 +2525,8 @@ if (HAS_DB || window.__DB_MOCK) {
       admins: (EMBED.admins || []).map(a => ({ name: a.name, rank: a.rank, about: a.about || "" })),
       faq: EMBED.faq || [],
       quiz: (EMBED.quizQuestions || []).map(x => ({ q: x.q, a: x.a.map(([t, who]) => ({ t, who: [...who] })) })),
-      maxMembers: EMBED.maxMembers || 60
+      maxMembers: EMBED.maxMembers || 60,
+      ...(S.main && S.main.intern ? { intern: clone(S.main.intern) } : {})
     }));
     return ops;
   }
@@ -2412,6 +2607,24 @@ if (HAS_DB || window.__DB_MOCK) {
       case "s-new": view = { type: "shopitem" }; return render();
       case "s-edit": view = { type: "shopitem", id }; return render();
       case "s-save": return saveShop();
+      case "b-new": view = { type: "shopbox" }; return render();
+      case "b-edit": view = { type: "shopbox", id }; return render();
+      case "b-save": return saveBox();
+      case "d-add": {
+        const box = document.getElementById("fDrops"); box.insertAdjacentHTML("beforeend", dropRow({}));
+        updatePct(); box.lastElementChild.querySelector(".d-name").focus(); return;
+      }
+      case "d-del": b.closest(".adm-drop").remove(); return updatePct();
+      // стажировка
+      case "i-add": {
+        const box = document.getElementById("fISteps"); box.insertAdjacentHTML("beforeend", stepRow({}));
+        box.lastElementChild.querySelector(".s-t").focus(); return;
+      }
+      case "i-del": b.closest(".adm-step").remove(); return;
+      case "i-up": { const r = b.closest(".adm-step"); if (r.previousElementSibling) r.parentNode.insertBefore(r, r.previousElementSibling); return; }
+      case "i-down": { const r = b.closest(".adm-step"); if (r.nextElementSibling) r.parentNode.insertBefore(r.nextElementSibling, r); return; }
+      case "i-save": return saveIntern();
+      case "i-reset": return resetIntern();
       // ещё
       case "max-save": {
         const v = Math.round(+document.getElementById("fMax").value);
@@ -2424,6 +2637,7 @@ if (HAS_DB || window.__DB_MOCK) {
   });
   body.addEventListener("input", ev => {
     const t = ev.target;
+    if (t.closest && t.closest("#fDrops")) return updatePct();
     if (t.id === "admSearch") { q = t.value; return renderMemberList(); }
     if (t.id === "admCSearch") { cq = t.value; return renderCoinList(); }
     if (t.dataset.qtext != null) { qd[+t.dataset.qtext].q = t.value; return markQ(); }
@@ -2496,8 +2710,9 @@ const INTERN_HOURS = ["до 3 часов", "3–7 часов", "7–14 часо�
 
   /* ----- стажировка ----- */
   function initIntern() {
-    fillRoles($("inRole")); fillList($("inPos"), INTERN_POSITIONS); fillList($("inHours"), INTERN_HOURS);
-    $("inDuties").innerHTML = INTERN_DUTIES.map(d => `<label><input type="checkbox" value="${esc(d)}"><span>${esc(d)}</span></label>`).join("");
+    const RI = (window.REMOTE && REMOTE.intern) || {}, pick = (a, d) => Array.isArray(a) && a.length ? a : d;
+    fillRoles($("inRole")); fillList($("inPos"), pick(RI.positions, INTERN_POSITIONS)); fillList($("inHours"), pick(RI.hours, INTERN_HOURS));
+    $("inDuties").innerHTML = pick(RI.duties, INTERN_DUTIES).map(d => `<label><input type="checkbox" value="${esc(d)}"><span>${esc(d)}</span></label>`).join("");
     $("internForm").addEventListener("submit", async ev => {
       ev.preventDefault();
       const msg = $("inMsg");
@@ -2565,22 +2780,77 @@ const INTERN_HOURS = ["до 3 часов", "3–7 часов", "7–14 часо�
     const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("amahriel:" + wid(name)), iterations: 100000, hash: "SHA-256" }, km, 256);
     return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, "0")).join("");
   }
-  let walletId = null, bal = null, shopItems = [], pending = null, fails = 0, lockUntil = 0;
+  let walletId = null, bal = null, shopItems = [], boxes = [], openBoxes = new Set(), pending = null, fails = 0, lockUntil = 0, fxBusy = false, fxBox = null;
   function setBal(v) {
     bal = v;
     $("curBal").textContent = $("curBal2").textContent = v === null ? "—" : v;
     drawShop();
   }
+  /* --- рандомные боксы --- */
+  const RAR = { common: ["Обычный", "#a79fb5"], rare: ["Редкий", "#6fb1ff"], epic: ["Эпический", "#b98cff"], legendary: ["Легендарный", "#ffcf7a"] };
+  const rar = k => RAR[k] || RAR.common;
+  const dropsOf = bx => (bx.drops || []).filter(d => d && d.name && +d.weight > 0);
+  function oddsOf(bx) {
+    const l = dropsOf(bx), sum = l.reduce((a, d) => a + +d.weight, 0);
+    return l.map(d => ({ ...d, pct: Math.round(+d.weight / sum * 1000) / 10 }));
+  }
+  function rollDrop(bx) {                 // честный случайный выбор с учётом веса
+    const l = dropsOf(bx), sum = l.reduce((a, d) => a + +d.weight, 0);
+    const a = new Uint32Array(1); crypto.getRandomValues(a);
+    let r = a[0] / 4294967296 * sum;
+    for (const d of l) { if (r < +d.weight) return d; r -= +d.weight; }
+    return l[l.length - 1];
+  }
+  function drawBoxes() {
+    const el = $("boxList");
+    if (!boxes.length) { el.innerHTML = ""; return; }
+    el.innerHTML = boxes.map(bx => {
+      const open = openBoxes.has(bx.id), can = bal !== null && bal >= bx.price;
+      const list = open ? `<ul class="box-drops">` + oddsOf(bx).map(d =>
+        `<li style="--rc:${rar(d.rarity)[1]}"><span>${esc(d.icon || "🎁")}</span><em>${esc(d.name)}</em>` +
+        `<small>${rar(d.rarity)[0]}${bx.showOdds === false ? "" : " · " + d.pct + "%"}</small></li>`).join("") + `</ul>` : "";
+      return `<div class="box-card"><div class="ico">${esc(bx.icon || "🎁")}</div><b>${esc(bx.name)}</b>` +
+        (bx.desc ? `<span class="box-desc">${esc(bx.desc)}</span>` : "") +
+        `<div class="pr">✦ ${esc(bx.price)}</div>` +
+        `<div class="box-btns"><button class="btn" type="button" data-box-buy="${esc(bx.id)}"${can ? "" : " disabled"}>Открыть бокс</button>` +
+        `<button class="btn ghost" type="button" data-box-info="${esc(bx.id)}">${open ? "Скрыть содержимое" : "Что внутри"}</button></div>${list}</div>`;
+    }).join("") + (shopItems.length ? `<h4 class="shop-h">Товары</h4>` : "");
+  }
+  function askBox(bx) {
+    pending = bx; $("shopMsg").textContent = "";
+    $("shopConfirmText").textContent = "Открыть бокс «" + bx.name + "» за ✦ " + bx.price + "? Приз выпадет сразу после оплаты. После оплаты останется ✦ " + (bal - bx.price) + ".";
+    $("shopConfirm").hidden = false;
+  }
+  function closeFx() { if (fxBusy) return; $("boxFx").hidden = true; }
+  function showFx(bx, prize) {
+    const fx = $("boxFx"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    fxBox = bx; fxBusy = true;
+    $("boxFxGift").textContent = bx.icon || "🎁";
+    $("boxFxPrize").innerHTML = ""; $("boxFxBtns").hidden = true;
+    fx.className = "boxfx shake"; fx.hidden = false;
+    setTimeout(() => {
+      const r = rar(prize.rarity);
+      $("boxFxPrize").innerHTML = `<div class="prize-card" style="--rc:${r[1]}"><div class="p-ico">${esc(prize.icon || "🎁")}</div>` +
+        `<span class="p-rar">${r[0]}</span><b>${esc(prize.name)}</b></div>` +
+        `<p class="boxfx-note">Приз записан в заказы, админы скоро его выдадут.</p>`;
+      $("boxFxAgain").disabled = bal === null || bal < bx.price;
+      $("boxFxBtns").hidden = false;
+      fx.className = "boxfx reveal"; fxBusy = false;
+    }, still ? 200 : 1600);
+  }
   function drawShop() {
+    drawBoxes();
     $("shopGrid").innerHTML = shopItems.length ? shopItems.map(it =>
       `<div class="shop-item"><div class="ico">${esc(it.icon || "🎁")}</div><b>${esc(it.name)}</b><span>${esc(it.desc || "")}</span>` +
       `<div class="pr">✦ ${esc(it.price)}</div><button class="btn" type="button" data-buy="${esc(it.id)}"${bal === null || bal < it.price ? " disabled" : ""}>Купить</button></div>`
-    ).join("") : `<p class="shop-empty">Магазин пока пуст.</p>`;
+    ).join("") : (boxes.length ? "" : `<p class="shop-empty">Магазин пока пуст.</p>`);
   }
   async function loadShop() {
     if (!live || !DB.listAll) return;
     try {
-      shopItems = (await DB.listAll("shop")).filter(x => x.active !== false && x.price > 0).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const all = (await DB.listAll("shop")).filter(x => x.active !== false && x.price > 0).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      boxes = all.filter(x => x.kind === "box" && dropsOf(x).length);
+      shopItems = all.filter(x => x.kind !== "box");
     } catch (er) { console.warn(er); }
     drawShop();
   }
@@ -2618,7 +2888,20 @@ const INTERN_HOURS = ["до 3 часов", "3–7 часов", "7–14 часо�
     });
     $("shopClose").addEventListener("click", closeShop);
     shop.addEventListener("click", e => { if (e.target === shop) closeShop(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && !shop.hidden) closeShop(); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (!$("boxFx").hidden) closeFx(); else if (!shop.hidden) closeShop();
+    });
+    $("boxFxClose").addEventListener("click", closeFx);
+    $("boxFxAgain").addEventListener("click", () => { if (fxBusy || !fxBox || bal === null || bal < fxBox.price) return; const b = fxBox; closeFx(); askBox(b); });
+    $("boxList").addEventListener("click", e => {
+      const inf = e.target.closest("[data-box-info]");
+      if (inf) { const id = inf.dataset.boxInfo; openBoxes.has(id) ? openBoxes.delete(id) : openBoxes.add(id); return drawBoxes(); }
+      const b = e.target.closest("[data-box-buy]"); if (!b) return;
+      const bx = boxes.find(x => x.id === b.dataset.boxBuy);
+      if (!bx || bal === null || bal < bx.price) return;
+      askBox(bx);
+    });
     $("shopGrid").addEventListener("click", e => {
       const b = e.target.closest("[data-buy]"); if (!b) return;
       const it = shopItems.find(x => x.id === b.dataset.buy);
@@ -2635,6 +2918,17 @@ const INTERN_HOURS = ["до 3 часов", "3–7 часов", "7–14 часо�
       try {
         const w = await DB.getById("wallets", walletId), cur = w ? (w.balance || 0) : 0;
         if (cur < it.price) { setBal(cur); msg.textContent = "Не хватает ✦. Сейчас на балансе " + cur + "."; }
+        else if (it.kind === "box") {
+          const prize = rollDrop(it);
+          if (!prize) { msg.textContent = "Бокс сейчас пуст. Баланс не изменился."; }
+          else {
+            const itemName = "Бокс «" + it.name + "»: " + (prize.icon || "🎁") + " " + prize.name + " (" + rar(prize.rarity)[0] + ")";
+            await DB.purchase({ walletId, role, item: it.id, itemName, price: it.price, newBalance: cur - it.price });
+            setBal(cur - it.price);
+            msg.textContent = "Из бокса «" + it.name + "» выпало: «" + prize.name + "». ✦ " + it.price + " списаны, админы скоро выдадут приз.";
+            showFx(it, prize);
+          }
+        }
         else {
           await DB.purchase({ walletId, role, item: it.id, itemName: it.name, price: it.price, newBalance: cur - it.price });
           setBal(cur - it.price);
