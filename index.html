@@ -713,6 +713,11 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
 .pets-log{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14px}
 .pets-log time{color:var(--muted);font-size:12px;white-space:nowrap}
 .pets-foot{color:var(--muted);font-size:12px}
+.pets-warn{padding:10px 12px;border-radius:12px;background:rgba(255,196,90,.2);border:1px solid rgba(230,160,40,.7);font-size:14px;line-height:1.4;color:var(--text)}
+.pets-warn[hidden]{display:none}
+.pets-warn details{margin-top:8px}.pets-warn summary{cursor:pointer;font-weight:600}
+.pets-warn pre{margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.08);font-size:12px;overflow:auto;white-space:pre}
+.pw-btn{margin:2px 6px 2px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(185,140,255,.16);color:inherit;font:600 13px var(--sans);cursor:pointer}
 @media (max-width:380px){.pa small{font-size:11px}.pw b{font-size:15px}}
 .pass-new{margin-top:14px;padding:14px 18px}
 .pass-new:hover{transform:none}
@@ -952,6 +957,7 @@ section:not(.hero) h2::before{content:"˚‧｡⋆ ✧ ⋆｡‧˚"!important;co
   <h2>Комната</h2>
   <p>Здесь живут Кирена и Странник. Кормите, играйте, гладьте и укладывайте их спать. Заботу видят все, а если никто не заходит, они голодают, грустят и устают.</p>
   <div class="pets-card">
+    <div class="pets-warn" id="petsWarn" role="status" hidden></div>
     <p class="pets-alert" id="petsAlert" role="status" hidden></p>
     <canvas id="petsRoom" width="720" height="480" role="img" aria-label="Комната, где живут Кирена и Странник. Состояние описано ниже."></canvas>
     <div class="pets-who" id="petsWho"></div>
@@ -3567,10 +3573,36 @@ function drawLog() {
   if (!L.length) { const li = document.createElement("li"); li.textContent = "Пока никто не заходил. Будь первым!"; el.log.append(li); return; }
   L.slice(0, 8).forEach(e => { const li = document.createElement("li"), b = document.createElement("b"), t = document.createElement("time"); b.textContent = e.n; li.append(b, ": " + (LOGT[e.a] ? LOGT[e.a](e.c, e.x) : e.a) + " "); t.textContent = rel(e.t); li.append(t); el.log.append(li); });
 }
+const RULES = "match /pets/{docId} {\n  allow read: if true;\n  allow write: if docId == 'state';\n}";
+function renderWarn() {
+  const w = $("petsWarn"); if (!w) return;
+  if (mode === "shared") { w.hidden = true; w.textContent = ""; return; }
+  w.hidden = false; w.textContent = "";
+  const mk = (tag, txt, cls) => { const x = document.createElement(tag); x.textContent = txt; if (cls) x.className = cls; return x; };
+  w.append(mk("b", "⚠️ Сейчас прогресс комнаты сохраняется только у тебя, другие участники его не видят."));
+  const d = document.createElement("details"); d.append(mk("summary", "Для админов: как это исправить"));
+  if (modeWhy === "net") d.append(mk("p", "Нет связи с базой. Проверь интернет и нажми «Проверить ещё раз»."));
+  else if (modeWhy === "nodb") d.append(mk("p", "На сайте не подключена база данных Firebase, общая комната без неё не работает."));
+  else {
+    d.append(mk("p", "В Firebase откройте Firestore Database → Rules, добавьте это правило внутри блока match /databases/{database}/documents { … } и нажмите Publish. Затем нажмите «Проверить ещё раз»."));
+    d.append(mk("pre", RULES));
+    const cp = mk("button", "Скопировать правило", "pw-btn"); cp.type = "button";
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(RULES); cp.textContent = "Скопировано ✓"; } catch (e) { cp.textContent = "Выдели и скопируй вручную"; } };
+    d.append(cp);
+  }
+  const rt = mk("button", "Проверить ещё раз", "pw-btn"); rt.type = "button"; rt.onclick = retryConnect; d.append(rt);
+  w.append(d);
+}
 function footer() {
   el.foot.textContent = mode === "shared" ? "Комната общая: всё, что делают люди, видят все посетители." :
-    modeWhy === "rules" ? "Общая комната ещё не подключена (нужны правила базы), поэтому сейчас всё сохраняется только у тебя." :
-    modeWhy === "net" ? "Нет связи с базой, показываю сохранение только на этом устройстве." : "Общая база не подключена, сохранение только на этом устройстве.";
+    modeWhy === "net" ? "Нет связи с базой, показываю сохранение только на этом устройстве." : "Общая комната не подключена, сохранение только на этом устройстве.";
+  renderWarn();
+}
+async function retryConnect() {
+  const d = await fetchState();
+  if (mode === "shared") { S = d || null; D = advance(S || newState(Date.now()), Date.now()); seen = new Set(); ((S && S.log) || []).forEach(e => seen.add(eid(e))); drawLog(); refreshUI(); toast("Подключено! Теперь комната общая."); }
+  else toast("Пока не получилось подключиться.", true);
+  footer();
 }
 let msgT = 0; const toast = (m, bad) => { el.msg.textContent = m; el.msg.className = "pets-msg" + (bad ? " bad" : ""); clearTimeout(msgT); msgT = setTimeout(() => el.msg.textContent = "", 4000); };
 function setState(ns, announce) {
@@ -3588,11 +3620,20 @@ let busy = false;
 async function onAct(k) {
   if (busy) return; const now = Date.now(); if (now - lastActAt < 700) return; lastActAt = now; busy = true;
   try { localStorage.setItem("petsName", ($("petsName").value || "").trim()); } catch (e) {}
-  try {
+  const run = async () => {
     const r = await commitAct(sel, k);
     if (r.ok) { seen.add(eid(r.entry)); setState(r.next, false); react(r.entry); toast(OKT[r.entry.a](sel)); }
     else { if (r.state) { D = r.state; refreshUI(); } toast(r.msg, true); }
-  } catch (e) { console.warn(e); toast("Не получилось: нет связи с базой или нет прав на запись.", true); }
+  };
+  try { await run(); }
+  catch (e) {
+    console.warn(e);
+    const denied = /permission|insufficient/i.test(String(e && (e.code || e.message)));
+    if (mode === "shared") {            // запись в общую комнату не вышла: работаем локально и честно предупреждаем
+      mode = "local"; modeWhy = denied ? "rules" : "net"; footer();
+      try { await run(); toast("Не удалось сохранить для всех: " + (denied ? "базе не разрешена запись (нужны правила)." : "нет связи с базой."), true); } catch (e2) { console.warn(e2); toast("Не получилось выполнить действие.", true); }
+    } else toast("Не получилось выполнить действие.", true);
+  }
   busy = false;
 }
 function setup() {
